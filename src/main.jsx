@@ -974,12 +974,56 @@ function MarginCaseStudy({ project }) {
   </main>
 }
 
+function TrailTagCaseStudy({ project }) {
+  const basicContent = {
+    'Context & research': ['Field research involved trekking to observe how hikers navigate steep terrain, decide at forks, and move together.'],
+    'Users & their needs': ["Guidance needs to work without occupying a hiker’s hands or requiring them to look at a screen."],
+    'System overview': ['Trail Tags send guidance signals to a wearable receiver. Portable markers let hikers mark locations and extend routes.'],
+    'Receiver band': ['An adjustable arm-worn receiver turns Tag proximity into light and vibration, without asking the hiker to look at a screen.'],
+    'Pre-placed beacon': ['Permanent, solar-powered infrastructure. A stable conical form supports ground or tree installation along established trails.'],
+    'Portable beacon': ['A solar-powered marker for temporary routes and hazards. Ground stakes and a tri-loop handle make it easy to carry and place.'],
+    'Interaction flow': ['Navigate — Feel the route through light and vibration.', 'Trigger — Passing a Tag records your progress.', 'Mark a route — Place a portable Tag to mark a point or a new route.', 'Complete — Reach the end of the trail.', 'Reflect — Review your route and key points after the hike.'],
+    'Prototypes': ['Three prototypes share one language: solar-powered, trail-tough, and readable without a complex screen.'],
+    'Testing & refinement': ['BLE testing established communication range and proximity detection before hardware development.', 'Breadboard prototyping checked how LEDs, vibration motors, power, and control logic worked together.', 'The circuit and battery were integrated into a wearable enclosure, with testing focused on power management and runtime.'],
+  }
+  const phases = [
+    { id: 'research', label: 'Research', title: 'Understanding the trail', sections: ['Context & research', 'Users & their needs', 'Key insights'] },
+    { id: 'exploration', label: 'Exploration', title: 'Exploring navigation through touch', sections: ['Ideation', 'Concept development'] },
+    { id: 'design', label: 'Design & development', title: 'Bringing Trail Tag together', sections: ['System overview', 'Receiver band', 'Pre-placed beacon', 'Portable beacon', 'Interaction flow'] },
+    { id: 'prototype', label: 'Prototyping', title: 'Making and testing', sections: ['Prototypes', 'Testing & refinement', 'Final experience'] },
+  ]
+  return <main className="saarthi-page trail-tag-case-study" id="project-page-top">
+    <Navigation />
+    <header className="saarthi-hero case-wrap">
+      <a className="saarthi-top-back" href="/projects.html">← Back</a>
+      <p className="saarthi-overline">CASE STUDY · TANGIBLE INTERFACE DESIGN</p>
+      <h1>{project.name}</h1>
+      <p className="saarthi-description">A physical navigation system for trekkers, guiding the trail through light and vibration.</p>
+      <p className="saarthi-disciplines">Tangible Interface Design <span>·</span> Interaction Design</p>
+      <figure className="saarthi-hero-image"><img src={project.image} alt={project.imageAlt} /></figure>
+    </header>
+    <section className="saarthi-overview case-wrap" aria-labelledby="trail-tag-overview">
+      <div className="saarthi-section-heading"><p className="saarthi-overline">OVERVIEW</p><h2 id="trail-tag-overview">About Trail Tag</h2></div>
+      <div className="saarthi-overview-copy"><p>Trail Tag is a screen-free navigation system that connects trail tags, portable markers, and a wearable receiver. Light and vibration guide hikers through physical space without relying on a screen.</p><p>Designed around hands-free guidance, the system combines permanent trail infrastructure with portable markers for temporary routes and hazards. Its three solar-powered prototypes share a durable, trail-ready design language.</p></div>
+    </section>
+    <section className="saarthi-journey case-wrap" aria-labelledby="trail-tag-journey">
+      <div className="saarthi-section-heading"><p className="saarthi-overline">THE JOURNEY OF MAKING TRAIL TAG</p><h2 id="trail-tag-journey">From exploring the trail experience to designing navigation through touch.</h2></div>
+      <div className="trail-tag-phases">{phases.map(phase => <details className="trail-tag-phase" key={phase.id}>
+        <summary><div><p className="saarthi-overline">{phase.label}</p><h3>{phase.title}</h3></div><span className="trail-tag-toggle" aria-hidden="true" /></summary>
+        <div className="trail-tag-artifacts">{phase.sections.map(title => <details key={title}><summary>{title}<span className="trail-tag-toggle" aria-hidden="true" /></summary><div className="trail-tag-basic-content">{basicContent[title] ? basicContent[title].map(text => <p key={text}>{text}</p>) : <p className="trail-tag-pending">Content to be added.</p>}</div></details>)}</div>
+      </details>)}</div>
+    </section>
+    <div className="case-wrap trail-tag-end"><a className="saarthi-top-back" href="/projects.html">← Back to projects</a></div>
+  </main>
+}
+
 function ProjectDetailsPage() {
   const requestedProject = new URLSearchParams(window.location.search).get('project')
   const project = projects.find((item) => item.number === requestedProject) ?? projects[0]
   if (project.number === '01') return <SaarthiCaseStudy project={project} />
   if (project.number === '02') return <MarginCaseStudy project={project} />
   if (project.number === '03') return <EnrolMeCasePlaceholder project={project} />
+  if (project.number === '04') return <TrailTagCaseStudy project={project} />
   return <main className="project-details-page" id="project-page-top">
     <Navigation />
     <nav className="project-wireframe-nav" aria-label="Project page navigation">
@@ -1390,8 +1434,8 @@ const projectCategories = [
 function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState(null)
   const resultsRef = useRef(null)
-  // Temporarily show only completed case studies on the Projects page.
-  const publishedProjects = projects.filter(project => ['01', '03'].includes(project.number))
+  // Keep the active case studies visible on the Projects page.
+  const publishedProjects = projects.filter(project => ['01', '03', '04'].includes(project.number))
   const availableCategories = projectCategories.filter(category => publishedProjects.some(project => category.projects.includes(project.number)))
   const visibleProjects = selectedCategory ? publishedProjects.filter(project => selectedCategory.projects.includes(project.number)) : publishedProjects
   useEffect(() => {
