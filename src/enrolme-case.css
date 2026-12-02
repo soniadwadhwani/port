@@ -8,27 +8,26 @@
 .enrolme-skeleton .enrolme-skeleton-slot small{font-size:.65rem;color:#a19eaf}
 .enrolme-skeleton .enrolme-skeleton-slot--small{min-height:80px}
 .enrolme-skeleton .enrolme-skeleton-journey-title{max-width:900px}
-.enrolme-skeleton .enrolme-skeleton-phases{display:flex;flex-wrap:wrap;gap:12px 24px;border-top:1px solid var(--enrolme-line);padding-top:24px;margin-top:36px}
-.enrolme-skeleton .enrolme-skeleton-phases a{font-size:.7rem;color:var(--enrolme-ink);text-underline-offset:5px}
-.enrolme-skeleton .enrolme-skeleton-phases a:hover{text-decoration:underline}
-.enrolme-skeleton .enrolme-skeleton-process{margin-top:56px}
-.enrolme-skeleton .enrolme-skeleton-phase{padding:48px 0;scroll-margin-top:90px}
-.enrolme-skeleton .enrolme-skeleton-phase header{max-width:760px;margin-bottom:32px}
-.enrolme-skeleton .enrolme-skeleton-phase h3{font-size:clamp(1.6rem,3vw,2.5rem);font-weight:400;line-height:1.25;letter-spacing:-.02em;margin:16px 0 0;color:var(--enrolme-ink)}
-.enrolme-skeleton .enrolme-skeleton-disclosure{border-top:1px solid var(--enrolme-line)}
-.enrolme-skeleton .enrolme-skeleton-disclosure:last-child{border-bottom:1px solid var(--enrolme-line)}
-.enrolme-skeleton .enrolme-skeleton-disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:24px;list-style:none;padding:22px 0;font-size:.95rem;cursor:pointer}
-.enrolme-skeleton .enrolme-skeleton-disclosure summary::-webkit-details-marker{display:none}
-.enrolme-skeleton .enrolme-skeleton-disclosure summary:focus-visible{outline:2px solid var(--accent-600);outline-offset:4px}
-.enrolme-skeleton .enrolme-skeleton-toggle{position:relative;width:16px;height:16px;flex-shrink:0;color:var(--enrolme-ink)}
-.enrolme-skeleton .enrolme-skeleton-toggle:before,.enrolme-skeleton .enrolme-skeleton-toggle:after{content:'';position:absolute;width:14px;height:1px;background:currentColor;left:1px;top:7px}
-.enrolme-skeleton .enrolme-skeleton-toggle:after{transform:rotate(90deg)}
-.enrolme-skeleton .enrolme-skeleton-disclosure[open] .enrolme-skeleton-toggle:after{transform:none}
-.enrolme-skeleton .enrolme-skeleton-disclosure>.enrolme-skeleton-slot{margin:0 0 24px}
+.enrolme-skeleton .saarthi-overview{padding-bottom:clamp(44px,6vw,80px)}
+.enrolme-skeleton .enrolme-journey-timeline+.saarthi-journey{padding-top:clamp(52px,7vw,96px)}
+.enrolme-journey-timeline ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.enrolme-journey-timeline li{position:relative;min-width:0}
+.enrolme-journey-timeline li::after{content:'';position:absolute;top:8px;left:50%;width:100%;border-top:1px solid #aaa5bf;pointer-events:none}
+.enrolme-journey-timeline li:last-child::after{display:none}
+.enrolme-journey-timeline a{position:relative;z-index:1;display:grid;justify-items:center;align-content:start;gap:8px;min-height:44px;padding:0 3px;color:var(--enrolme-ink);text-align:center;font-size:clamp(.72rem,1.6vw,.9rem);line-height:1.25;overflow-wrap:anywhere}
+.enrolme-journey-timeline a span{width:17px;height:17px;border:1px solid #9088aa;border-radius:50%;background:var(--background)}
+.enrolme-journey-timeline a:is(:hover,:focus-visible) span{background:var(--enrolme-ink)}
+.enrolme-skeleton .enrolme-skeleton-process{--enrolme-preview-height:clamp(180px,calc(100svh - 170px),560px);margin-top:clamp(28px,5vw,56px)}
+.enrolme-journey-phase,.enrolme-journey-step{min-width:0;scroll-margin-top:110px}
+.enrolme-journey-phase+.enrolme-journey-phase{margin-top:clamp(56px,8vw,104px)}
+.enrolme-journey-phase-heading{margin-bottom:clamp(28px,4vw,44px);padding-bottom:20px;border-bottom:1px solid var(--enrolme-line);color:var(--enrolme-ink)}
+.enrolme-journey-phase-heading h3{font-size:clamp(1.65rem,3vw,2.65rem);font-weight:500;line-height:1.2;margin-top:10px}
+.enrolme-journey-step+.enrolme-journey-step{margin-top:clamp(44px,6vw,80px);padding-top:24px;border-top:1px solid var(--enrolme-line)}
+.enrolme-journey-step>h4{font-size:clamp(1.25rem,2.4vw,1.9rem);font-weight:500;line-height:1.2;margin:0 0 24px;color:var(--enrolme-ink)}
 .enrolme-skeleton .enrolme-skeleton-closing{padding-bottom:80px}
 .enrolme-skeleton .enrolme-skeleton-closing h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:400;margin:18px 0 28px}
 .enrolme-skeleton .enrolme-skeleton-closing>a{margin:32px 0 0}
-@media(max-width:700px){.enrolme-skeleton .enrolme-skeleton-phase{padding:36px 0}.enrolme-skeleton .enrolme-skeleton-disclosure summary{font-size:.85rem}.enrolme-skeleton .enrolme-skeleton-slot{min-height:120px;padding:24px}}
+@media(max-width:700px){.enrolme-skeleton .enrolme-skeleton-slot{min-height:120px;padding:24px}}
 
 /* Approved-step review: Enrol-Me overview only. */
 .enrolme-skeleton #enrolme-overview-title span{display:block;white-space:nowrap}
@@ -223,48 +222,36 @@
 .enrolme-skeleton .enrolme-primary-research blockquote{background:linear-gradient(110deg,#eee5f3,#e8eff1);border:0;border-radius:8px;padding:28px 32px;max-width:none;font-size:1.1rem}
 @media(max-width:700px){.enrolme-skeleton .enrolme-field-findings{grid-template-columns:1fr}}
 
-/* Three landscape persona cards with individual vector portraits. */
-.enrolme-skeleton .enrolme-persona-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
-.enrolme-skeleton .enrolme-persona-card{background:#efedf4;border:1px solid #dcd3e6;border-radius:10px;overflow:hidden}
-.enrolme-skeleton .enrolme-persona-landscape{display:grid;grid-template-columns:45% 55%;align-items:center;aspect-ratio:1.5;padding:14px 12px 0 0;margin:0}
-.enrolme-skeleton .enrolme-persona-portrait{display:block;width:100%;height:auto;align-self:end}
-.enrolme-skeleton .enrolme-persona-role{font-size:.5rem;letter-spacing:.1em;line-height:1.6;color:#a18cae;display:block;margin-bottom:12px}
-.enrolme-skeleton .enrolme-persona-landscape h5{font-size:1rem;font-weight:400;line-height:1.3;margin-bottom:10px}
-.enrolme-skeleton .enrolme-persona-landscape p{font-size:.65rem;line-height:1.6;color:#9a8ba5;margin:0}
-.enrolme-skeleton .enrolme-persona-details{padding:0 18px 0;border-top:1px solid #ded4e7}
-.enrolme-skeleton .enrolme-persona-details summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;font-size:.65rem;color:#8c729f;padding:16px 0}
-.enrolme-skeleton .enrolme-persona-details summary::-webkit-details-marker{display:none}
-.enrolme-skeleton .enrolme-persona-details[open] summary span{transform:rotate(45deg)}
-.enrolme-skeleton .enrolme-persona-details section{margin:12px 0 24px}
-.enrolme-skeleton .enrolme-persona-details li{font-size:.75rem}
-@media(max-width:700px){.enrolme-skeleton .enrolme-persona-cards{grid-template-columns:1fr}.enrolme-skeleton .enrolme-persona-landscape{aspect-ratio:1.8}.enrolme-skeleton .enrolme-persona-landscape h5{font-size:1.4rem}.enrolme-skeleton .enrolme-persona-landscape p{font-size:.8rem}.enrolme-skeleton .enrolme-persona-role{font-size:.6rem}.enrolme-skeleton .enrolme-persona-portrait{max-height:210px}}
-
-/* One landscape persona per row at every screen size. */
-.enrolme-skeleton .enrolme-persona-cards{grid-template-columns:1fr;gap:24px}
-.enrolme-skeleton .enrolme-persona-landscape{grid-template-columns:220px minmax(0,1fr);aspect-ratio:auto;min-height:220px;padding:12px 32px 0 12px;gap:28px}
-.enrolme-skeleton .enrolme-persona-portrait{max-height:220px}
-.enrolme-skeleton .enrolme-persona-landscape h5{font-size:1.6rem}
-.enrolme-skeleton .enrolme-persona-landscape p{font-size:.85rem}
-.enrolme-skeleton .enrolme-persona-role{font-size:.6rem}
-.enrolme-skeleton .enrolme-persona-details{padding-inline:28px}
-.enrolme-skeleton .enrolme-persona-details[open]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
-.enrolme-skeleton .enrolme-persona-details summary{grid-column:1/-1}
-@media(max-width:600px){.enrolme-skeleton .enrolme-persona-landscape{grid-template-columns:40% minmax(0,1fr);gap:16px;min-height:180px;padding:12px 16px 0 0}.enrolme-skeleton .enrolme-persona-landscape h5{font-size:1.2rem}.enrolme-skeleton .enrolme-persona-landscape p{font-size:.7rem}.enrolme-skeleton .enrolme-persona-details[open]{grid-template-columns:1fr}.enrolme-skeleton .enrolme-persona-details{padding-inline:20px}}
-
-/* Persona details are visible as part of each consolidated card. */
-.enrolme-skeleton .enrolme-persona-details--visible{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:24px 28px}
+/* Compact persona profiles arranged side by side. */
+.enrolme-skeleton .enrolme-persona-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.enrolme-skeleton .enrolme-persona-card{display:grid;grid-template-rows:auto minmax(0,1fr);max-height:min(430px,var(--enrolme-preview-height));background:#efedf4;border:1px solid #dcd3e6;border-radius:10px;overflow:hidden}
+.enrolme-skeleton .enrolme-persona-landscape{display:grid;grid-template-columns:minmax(48px,30%) minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;margin:0}
+.enrolme-skeleton .enrolme-persona-portrait{display:block;width:100%;height:auto;max-height:76px;object-fit:contain}
+.enrolme-skeleton .enrolme-persona-role{display:block;margin-bottom:4px;color:#756187;font-size:.62rem;letter-spacing:.08em}
+.enrolme-skeleton .enrolme-persona-landscape h5{font-size:1rem;font-weight:600;line-height:1.25;margin:0 0 4px}
+.enrolme-skeleton .enrolme-persona-landscape p{font-size:.75rem;line-height:1.4;color:#6b5f78;margin:0}
+.enrolme-skeleton .enrolme-persona-details--visible{overflow-y:auto;display:grid;align-content:start;gap:10px;padding:12px 14px;border-top:1px solid #ded4e7}
 .enrolme-skeleton .enrolme-persona-details--visible section{margin:0}
-@media(max-width:600px){.enrolme-skeleton .enrolme-persona-details--visible{grid-template-columns:1fr;gap:24px;padding:24px 20px}}
+.enrolme-skeleton .enrolme-persona-details--visible h6{margin:0 0 4px;font-size:.75rem}
+.enrolme-skeleton .enrolme-persona-details--visible ul{margin:0;padding-left:16px}
+.enrolme-skeleton .enrolme-persona-details--visible li{font-size:.75rem;line-height:1.45}
+@media(max-width:700px){.enrolme-skeleton .enrolme-persona-cards{grid-template-columns:1fr}}
 
-/* Institute as-is map: source layout with contained scrolling and detail overlays. */
+/* Original as-is journey timelines and detail overlays. */
 .enrolme-skeleton .enrolme-map-hint{font-size:.7rem;color:#9b88aa;margin:12px 0 18px}
-.enrolme-skeleton .enrolme-map-scroll{width:100%;max-width:100%;overflow:auto;max-height:540px;margin:0 0 28px;overscroll-behavior:contain}
-.enrolme-skeleton .enrolme-map-board{position:relative;width:3200px;aspect-ratio:19713/7197}
-.enrolme-skeleton .enrolme-map-image{display:block;width:100%;height:auto;max-width:none;mix-blend-mode:multiply}
-.enrolme-skeleton .enrolme-map-hotspot,.enrolme-skeleton .enrolme-map-graph-hotspot{position:absolute;z-index:1;padding:0;border:0;background:none;cursor:pointer;border-radius:2px}
-.enrolme-skeleton .enrolme-map-hotspot:hover{outline:1px solid #9b7cb5;background:#ffffff30;box-shadow:0 2px 8px #00000012}
-.enrolme-skeleton .enrolme-map-graph-hotspot{left:0;top:64%;width:100%;height:36%}
-.enrolme-skeleton .enrolme-map-graph-hotspot:hover{background:#b194ca10}
+.enrolme-skeleton .enrolme-map-scroll{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;margin:0 0 28px;overscroll-behavior-x:contain}
+.enrolme-skeleton .enrolme-journey-board{width:3200px}
+.enrolme-skeleton .enrolme-journey-board-notes{height:var(--map-notes-height);overflow:hidden}
+.enrolme-skeleton .enrolme-journey-source{display:block;position:relative;width:100%;height:var(--map-height)}
+.enrolme-skeleton .enrolme-journey-source>img{display:block;width:100%;height:100%;max-width:none;mix-blend-mode:multiply}
+.enrolme-skeleton .enrolme-map-hotspot{position:absolute;z-index:1;padding:0;border:0;background:none;cursor:pointer;border-radius:2px}
+.enrolme-skeleton .enrolme-map-note{display:grid;align-content:center;padding:2px;color:#272133;background:var(--map-note-paper,#eee7f2);font-family:inherit;text-align:center;overflow:hidden}
+.enrolme-skeleton .enrolme-map-note span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--map-note-lines);overflow:hidden;overflow-wrap:anywhere;font-size:8px;line-height:10px;font-weight:400}
+.enrolme-skeleton .enrolme-institute-map .enrolme-map-note{text-align:left;padding-inline:4px}
+.enrolme-skeleton .enrolme-journey-graph-preview{display:block;position:relative;overflow:hidden;width:100%;height:var(--map-graph-height);padding:0;border:0;background:none;cursor:zoom-in}
+.enrolme-skeleton .enrolme-journey-graph-preview .enrolme-journey-source{position:absolute;top:calc(-1 * var(--map-notes-height));left:0;pointer-events:none}
+.enrolme-skeleton .enrolme-map-hotspot:hover{outline:1px solid #9b7cb5;box-shadow:0 2px 8px #00000012}
+.enrolme-skeleton .enrolme-parent-expanded-text{font-size:1.1rem;line-height:1.8;color:#514358;margin:0}
 .enrolme-skeleton .enrolme-map-overlay{position:fixed;inset:0;z-index:100;background:#211b2bd1;backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:24px}
 .enrolme-skeleton .enrolme-map-dialog{position:relative;width:min(600px,94vw);max-height:88svh;overflow:auto;padding:48px 24px 24px;background:var(--background);border-radius:10px;box-shadow:0 20px 60px #00000025;animation:note-overlay-in .15s ease}
 .enrolme-skeleton .enrolme-map-dialog.is-graph{width:min(1500px,96vw)}
@@ -275,12 +262,7 @@
 .enrolme-skeleton .enrolme-map-legend span{font-size:.6rem;line-height:1.5;text-align:center;color:#9a83ab}
 @media(max-width:600px){.enrolme-skeleton .enrolme-map-legend{grid-template-columns:repeat(3,1fr)}}
 
-.enrolme-skeleton .enrolme-parent-map-board{width:3200px;height:989.5474px;position:relative}
-.enrolme-skeleton .enrolme-parent-map-board>object{display:block;width:100%;height:100%;border:0;pointer-events:none;mix-blend-mode:multiply}
-.enrolme-skeleton .enrolme-parent-graph-hotspot{position:absolute;left:0;top:68.5%;width:100%;height:31.5%;border:0;background:none;cursor:pointer}
-.enrolme-skeleton .enrolme-parent-graph-hotspot:hover{background:#b194ca10}
 .enrolme-skeleton .enrolme-parent-feelings{display:block;width:100%;aspect-ratio:12275/1195.84;border:0;pointer-events:none}
-.enrolme-skeleton .enrolme-parent-expanded-text{font-size:1.1rem;line-height:1.8;color:#514358;margin:0}
 .enrolme-skeleton .enrolme-map-dialog>h5{font-size:1.1rem;font-weight:400;margin:0 0 24px;color:#79608b}
 
 /* Enrol-Me synthesis: findings, opportunities, concept strands and impact framework. */
@@ -482,10 +464,10 @@
 .enrolme-skeleton .em-design-constraints p { margin:0; font-size:14px; line-height:1.7; }
 .enrolme-skeleton .em-screen-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start; gap:24px; }
 .enrolme-skeleton .em-screen-gallery button { border:0; padding:0; background:none; text-align:left; cursor:pointer; color:inherit; font:inherit; }
-.enrolme-skeleton .em-screen-gallery img { display:block; width:100%; height:390px; object-fit:contain; object-position:top; transition:transform .2s; }
+.enrolme-skeleton .em-screen-gallery img { display:block; width:100%; height:min(390px,var(--enrolme-preview-height)); object-fit:contain; object-position:top; transition:transform .2s; }
 .enrolme-skeleton .em-screen-gallery button:hover img { transform:translateY(-4px); }
 .enrolme-skeleton .em-screen-gallery span { display:block; font-size:12px; margin-top:16px; }
-.enrolme-skeleton .em-blueprint-scroll { max-width:100%; overflow-x:auto; padding-bottom:16px; }
+.enrolme-skeleton .em-blueprint-scroll { max-width:100%; max-height:var(--enrolme-preview-height); overflow:auto; padding-bottom:16px; }
 .enrolme-skeleton .em-blueprint-grid { display:grid; grid-template-columns:145px repeat(3,340px); min-width:1165px; gap:0 12px; }
 .enrolme-skeleton .em-blueprint-grid > h5 { margin:0; padding:18px; background:#dcd4e8; font-size:22px; font-weight:500; }
 .enrolme-skeleton .em-blueprint-corner { align-self:center; font-size:12px; opacity:.6; }
@@ -504,23 +486,23 @@
 .enrolme-skeleton .em-solution-dialog p { white-space:pre-line; font-size:19px; line-height:1.7; }
 .enrolme-skeleton .em-solution-dialog.is-screen { width:min(440px,94vw); }
 .enrolme-skeleton .em-solution-dialog img { display:block; width:100%; max-height:70vh; object-fit:contain; }
-@media(max-width:900px) { .enrolme-skeleton .em-architecture-sides { grid-template-columns:1fr; } .enrolme-skeleton .em-architecture-sides::before { display:none; } .enrolme-skeleton .em-screen-gallery img { height:300px; } }
+@media(max-width:900px) { .enrolme-skeleton .em-architecture-sides { grid-template-columns:1fr; } .enrolme-skeleton .em-architecture-sides::before { display:none; } .enrolme-skeleton .em-screen-gallery img { height:min(300px,var(--enrolme-preview-height)); } }
 @media(max-width:650px) { .enrolme-skeleton .em-concept-pillars, .enrolme-skeleton .em-review-grid, .enrolme-skeleton .em-design-constraints { grid-template-columns:1fr; } .enrolme-skeleton .em-architecture-shared > div { grid-template-columns:repeat(2,minmax(0,1fr)); } .enrolme-skeleton .em-screen-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } .enrolme-skeleton .em-architecture-branches { gap:5px; } .enrolme-skeleton .em-architecture-branches button { padding:12px 8px; } .enrolme-skeleton .em-architecture-future > div { grid-template-columns:1fr; } }
 
-.enrolme-skeleton .em-ia-scroll { width:100%; overflow-x:auto; padding:8px 0 20px; }
+.enrolme-skeleton .em-ia-scroll { width:100%; max-height:var(--enrolme-preview-height); overflow:auto; padding:8px 0 20px; }
 .enrolme-skeleton .em-ia-svg { display:block; width:100%; min-width:900px; height:auto; font-family:inherit; }
 .enrolme-skeleton .em-ia-node { cursor:pointer; outline:none; }
 .enrolme-skeleton .em-ia-node rect { transition:filter .15s,stroke-width .15s; }
 .enrolme-skeleton .em-ia-node:hover rect, .enrolme-skeleton .em-ia-node:focus-visible rect { filter:brightness(.96); stroke-width:2.5; }
 .enrolme-skeleton .em-ia-node text { pointer-events:none; }
 
-.enrolme-skeleton .em-parent-flow-scroll { max-width:100%; overflow-x:auto; padding:8px 0 22px; }
+.enrolme-skeleton .em-parent-flow-scroll { max-width:100%; max-height:var(--enrolme-preview-height); overflow:auto; padding:8px 0 22px; }
 .enrolme-skeleton .em-parent-flow-svg { display:block; width:100%; min-width:1200px; height:auto; font-family:inherit; }
 .enrolme-skeleton .em-parent-flow-node { cursor:pointer; outline:none; }
 .enrolme-skeleton .em-parent-flow-node > :first-child { transition:filter .15s,stroke-width .15s; }
 .enrolme-skeleton .em-parent-flow-node:hover > :first-child, .enrolme-skeleton .em-parent-flow-node:focus-visible > :first-child { filter:brightness(.96); stroke-width:2.5; }
 .enrolme-skeleton .em-parent-flow-node text { pointer-events:none; }
-.enrolme-skeleton .em-institute-flow-scroll { max-width:100%; overflow-x:auto; padding:8px 0 20px; }
+.enrolme-skeleton .em-institute-flow-scroll { max-width:100%; max-height:var(--enrolme-preview-height); overflow:auto; padding:8px 0 20px; }
 .enrolme-skeleton .em-institute-flow-svg { display:block; width:100%; min-width:1400px; height:auto; font-family:inherit; }
 .enrolme-skeleton .em-institute-flow-node { cursor:pointer; outline:none; }
 .enrolme-skeleton .em-institute-flow-node:hover > :first-child, .enrolme-skeleton .em-institute-flow-node:focus-visible > :first-child { filter:brightness(.95); stroke-width:2.5; }
@@ -578,7 +560,7 @@
 .enrolme-skeleton .em-brand-pillars article:nth-child(3) > span { background:#eedfd9; }
 .enrolme-skeleton .em-brand-pillars h5 { font-size:25px; margin:24px 0 14px; }
 .enrolme-skeleton .em-brand-pillars p { font-size:16px; line-height:1.7; margin:0; }
-.enrolme-skeleton .em-prototype-montage { display:block; width:min(850px,100%); margin:0 auto 30px; mix-blend-mode:multiply; }
+.enrolme-skeleton .em-prototype-montage { display:block; width:min(850px,100%); max-height:var(--enrolme-preview-height); object-fit:contain; margin:0 auto 30px; mix-blend-mode:multiply; }
 .enrolme-skeleton .em-prototype-links { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
 .enrolme-skeleton .em-prototype-links a { display:flex; flex-direction:column; gap:14px; padding:24px 0; border-top:1px solid #baacc7; color:inherit; text-decoration:none; }
 .enrolme-skeleton .em-prototype-links span { font-size:11px; opacity:.6; text-transform:uppercase; letter-spacing:.08em; }

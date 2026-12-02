@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import mapUrl from './enrolme-parent-as-is.svg?url'
 import boxes from './enrolme-parent-hotspots.json'
+import EnrolMeJourneyBoard from './EnrolMeJourneyBoard.jsx'
+
+const notes = boxes.filter((box, index) => !boxes.slice(0, index).some(previous =>
+  previous.text === box.text && Math.abs(previous.x - box.x) < .3 && Math.abs(previous.y - box.y) < .3
+))
+
+function ParentArtwork({ decorative }) {
+  return <img src={mapUrl} loading="lazy" alt={decorative ? '' : 'Parent journey timeline with stage arrows and note lanes'} />
+}
 
 export default function EnrolMeParentJourney() {
   const [selected, setSelected] = useState(null)
@@ -21,11 +30,8 @@ export default function EnrolMeParentJourney() {
   return <div className="enrolme-parent-map">
     <p className="enrolme-map-hint">Scroll horizontally · Select a box or the feelings graph to expand</p>
     <div className="enrolme-map-scroll" role="region" aria-label="Parent and child as-is journey map" tabIndex={0}>
-      <div className="enrolme-parent-map-board">
-        <object data={mapUrl} type="image/svg+xml" aria-label="Parent as-is journey with original stage order, notes, and feelings curve" />
-        {boxes.map((box,index) => <button type="button" key={index} className="enrolme-map-hotspot" style={{ left: `${box.x}%`, top: `${box.y}%`, width: `${box.w}%`, height: `${box.h}%` }} aria-label={`Read: ${box.text.replace(/\s+/g,' ').slice(0,100)}`} onClick={() => setSelected(box)} />)}
-        <button type="button" className="enrolme-parent-graph-hotspot" aria-label="Expand parent journey feelings graph" onClick={() => setSelected({ graph: true })} />
-      </div>
+      <EnrolMeJourneyBoard Artwork={ParentArtwork} boxes={notes} height={989.5474} graphStart={.685}
+        onSelect={setSelected} onGraph={() => setSelected({ graph: true })} />
     </div>
     {selected && <div className="enrolme-map-overlay" onClick={() => setSelected(null)}>
       <div className={`enrolme-map-dialog${selected.graph ? ' is-graph' : ''}`} role="dialog" aria-modal="true" aria-label={selected.graph ? 'Parent journey feelings' : 'Parent journey detail'} style={selected.graph ? undefined : { background: selected.color }} onClick={event => event.stopPropagation()}>

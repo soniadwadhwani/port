@@ -1,0 +1,838 @@
+{
+  "9": {
+    "text": "Opens message or answers call",
+    "color": "#ffecbd"
+  },
+  "10": {
+    "text": "Understands basic requirement",
+    "color": "#ffecbd"
+  },
+  "11": {
+    "text": "Shares initial details about classes",
+    "color": "#ffecbd"
+  },
+  "12": {
+    "text": "Asks relevant questions to assess fit",
+    "color": "#ffe0c2"
+  },
+  "13": {
+    "text": "Identifies appropriate class or batch",
+    "color": "#ffe0c2"
+  },
+  "14": {
+    "text": "Evaluates whether the lead is serious",
+    "color": "#ffe0c2"
+  },
+  "15": {
+    "text": "Decides to follow up after some time",
+    "color": "#ffc7c2"
+  },
+  "16": {
+    "text": "Tries to recall last interaction",
+    "color": "#ffc7c2"
+  },
+  "17": {
+    "text": "Reaches out again to parents",
+    "color": "#ffc7c2"
+  },
+  "18": {
+    "text": "Confirms details again (fees, timings, batch)",
+    "color": "#ffc2ec"
+  },
+  "19": {
+    "text": "Asks final questions or clarifications",
+    "color": "#ffc2ec"
+  },
+  "20": {
+    "text": "Checks seat availability",
+    "color": "#ffc2ec"
+  },
+  "21": {
+    "text": "Shares required details/documents",
+    "color": "#dcccff"
+  },
+  "22": {
+    "text": "Confirms batch selection",
+    "color": "#dcccff"
+  },
+  "23": {
+    "text": "Initiates payment process",
+    "color": "#dcccff"
+  },
+  "24": {
+    "text": "Starts regular class operations",
+    "color": "#c2e5ff"
+  },
+  "25": {
+    "text": "Shares schedules, updates, and reminders",
+    "color": "#c2e5ff"
+  },
+  "26": {
+    "text": "Handles ongoing parent queries",
+    "color": "#c2e5ff"
+  },
+  "27": {
+    "text": "Observes uneven batch occupancy",
+    "color": "#c6faf6"
+  },
+  "28": {
+    "text": "Realizes upcoming admission cycle",
+    "color": "#c6faf6"
+  },
+  "29": {
+    "text": "Compares current vs past enrollment",
+    "color": "#c6faf6"
+  },
+  "30": {
+    "text": "Relies on existing channels first",
+    "color": "#cdf4d3"
+  },
+  "31": {
+    "text": "Shares contact details with network",
+    "color": "#cdf4d3"
+  },
+  "32": {
+    "text": "Waits for inquiries to come in",
+    "color": "#cdf4d3"
+  },
+  "33": {
+    "text": "Mentally categorizes leads (hot/cold)",
+    "color": "#d9d9d9"
+  },
+  "34": {
+    "text": "Notices empty seats in some batches",
+    "color": "#c6faf6"
+  },
+  "35": {
+    "text": "Decides to start getting more inquiries",
+    "color": "#cdf4d3"
+  },
+  "36": {
+    "text": "Tries to understand the child's academic/ activity needs",
+    "color": "#ffe0c2"
+  },
+  "37": {
+    "text": "Identifies leads who showed interest",
+    "color": "#ffc7c2"
+  },
+  "38": {
+    "text": "Tries to keep track of all incoming inquiries",
+    "color": "#d9d9d9"
+  },
+  "39": {
+    "text": "Parent shows strong interest",
+    "color": "#ffc2ec"
+  },
+  "40": {
+    "text": "Parent agrees to enroll",
+    "color": "#dcccff"
+  },
+  "41": {
+    "text": "Adds student/parent to communication channels",
+    "color": "#c2e5ff"
+  },
+  "42": {
+    "text": "Revisits chats to recall previous conversations",
+    "color": "#d9d9d9"
+  },
+  "43": {
+    "text": "Feels need for better organization",
+    "color": "#d9d9d9"
+  },
+  "44": {
+    "text": "Receives inquiry from parent (call/ WhatsApp/walk-in)",
+    "color": "#ffecbd"
+  },
+  "45": {
+    "text": "Feels need to increase admissions",
+    "color": "#c6faf6"
+  },
+  "46": {
+    "text": "Decides action is required soon",
+    "color": "#c6faf6"
+  },
+  "47": {
+    "text": "Tries to increase visibility locally",
+    "color": "#cdf4d3"
+  },
+  "48": {
+    "text": "Observes which channels bring responses",
+    "color": "#cdf4d3"
+  },
+  "49": {
+    "text": "Switches between multiple conversations",
+    "color": "#ffecbd"
+  },
+  "50": {
+    "text": "Tries to respond as quickly as possible",
+    "color": "#ffecbd"
+  },
+  "51": {
+    "text": "Clarifies doubts and expectations",
+    "color": "#ffe0c2"
+  },
+  "52": {
+    "text": "Mentally categorizes the lead",
+    "color": "#ffe0c2"
+  },
+  "53": {
+    "text": "Sends additional reminders if needed",
+    "color": "#ffc7c2"
+  },
+  "54": {
+    "text": "Drops leads if no response",
+    "color": "#ffc7c2"
+  },
+  "55": {
+    "text": "Misses some leads unintentionally",
+    "color": "#ffc7c2"
+  },
+  "56": {
+    "text": "Checks which leads are still active",
+    "color": "#d9d9d9"
+  },
+  "57": {
+    "text": "Loses track of some conversations over time",
+    "color": "#d9d9d9"
+  },
+  "58": {
+    "text": "Sometimes delays decision",
+    "color": "#ffc2ec"
+  },
+  "59": {
+    "text": "Finally agrees to enroll (or drops off)",
+    "color": "#ffc2ec"
+  },
+  "60": {
+    "text": "Gets added to class/ group",
+    "color": "#dcccff"
+  },
+  "61": {
+    "text": "Final confirmation of enrollment",
+    "color": "#dcccff"
+  },
+  "62": {
+    "text": "Adjusts batches if needed",
+    "color": "#c2e5ff"
+  },
+  "63": {
+    "text": "Continues engagement with parents",
+    "color": "#c2e5ff"
+  },
+  "64": {
+    "text": "Manages fee reminders and payments",
+    "color": "#c2e5ff"
+  },
+  "65": {
+    "text": "Identifies underperforming batches",
+    "color": "#c6faf6"
+  },
+  "66": {
+    "text": "Gets inquiries from multiple sources",
+    "color": "#cdf4d3"
+  },
+  "67": {
+    "text": "Responds to follow-up questions",
+    "color": "#ffecbd"
+  },
+  "68": {
+    "text": "Explains teaching approach or benefits",
+    "color": "#ffe0c2"
+  },
+  "69": {
+    "text": "Waits for response",
+    "color": "#ffc7c2"
+  },
+  "70": {
+    "text": "Moves toward confirmation",
+    "color": "#ffc2ec"
+  },
+  "71": {
+    "text": "Completes formal admission",
+    "color": "#dcccff"
+  },
+  "72": {
+    "text": "Tracks attendance and participation (informally)",
+    "color": "#c2e5ff"
+  },
+  "73": {
+    "text": "user steps",
+    "color": "#f3f7f6"
+  },
+  "74": {
+    "text": "Attempts to remember who needs follow-up",
+    "color": "#d9d9d9"
+  },
+  "75": {
+    "text": "• Checks student count (memory/register/Excel) • Reviews batch schedules and capacity • Mentally calculates revenue gap • Talks to staff (if any)",
+    "color": "#c6faf6"
+  },
+  "76": {
+    "text": "• Reflects on past admission strategies • Thinks about increasing inquiries • Plans to \"start admissions push\"",
+    "color": "#c6faf6"
+  },
+  "77": {
+    "text": "• Shares number in WhatsApp groups • Asks existing parents for referrals • Distributes flyers / puts up banners",
+    "color": "#cdf4d3"
+  },
+  "78": {
+    "text": "• Accepts walk-ins at the center • Occasionally posts on social media • Responds when someone shows interest • Mentions classes in casual conversations",
+    "color": "#cdf4d3"
+  },
+  "79": {
+    "text": "• Replies on WhatsApp • Answers phone calls • Shares fees, timings, subjects • Sends location/address",
+    "color": "#ffecbd"
+  },
+  "80": {
+    "text": "• Explains batches briefly • Repeats same information to multiple parents • Checks old messages to copy responses",
+    "color": "#ffecbd"
+  },
+  "81": {
+    "text": "• Re-explains details if needed • Checks chat history before messaging • Sometimes forgets or delays follow- ups",
+    "color": "#ffc7c2"
+  },
+  "82": {
+    "text": "• Confirms seat availability in batch • Communicates next steps for enrollment • Temporarily blocks seat (informally) • Responds to last-minute doubts",
+    "color": "#ffc2ec"
+  },
+  "83": {
+    "text": "• Negotiates fees/discounts (sometimes) • Follows up one last time • Marks lead as \"confirmed\" mentally",
+    "color": "#ffc2ec"
+  },
+  "84": {
+    "text": "• Shares fee structure and payment details • Collects student information (name, class, etc.) • Collects documents (if required) • Assigns student to batch",
+    "color": "#dcccff"
+  },
+  "85": {
+    "text": "• Confirms payment (cash/online) • Records details in register/Excel • Adds parent to WhatsApp group",
+    "color": "#dcccff"
+  },
+  "86": {
+    "text": "• Creates/adds to WhatsApp groups • Sends class updates and announcements • Shares schedule changes or reminders • Responds to parent messages individually",
+    "color": "#c2e5ff"
+  },
+  "87": {
+    "text": "• Tracks attendance manually (register/memory) • Reminds parents about pending fees • Handles complaints or concerns",
+    "color": "#c2e5ff"
+  },
+  "88": {
+    "text": "User actions",
+    "color": "#f3f7f6"
+  },
+  "89": {
+    "text": "• Asks class/grade of the student • Asks goals (school support, exams, hobby, etc.) • Suggests suitable batch options • Explains syllabus/teaching style",
+    "color": "#ffe0c2"
+  },
+  "90": {
+    "text": "• Shares outcomes/results (if asked) • Answers deeper questions from parents • Switches between chats to recall context",
+    "color": "#ffe0c2"
+  },
+  "91": {
+    "text": "• Sends follow-up messages on WhatsApp • Calls parents again • Asks if they are still interested • Shares reminders about batch av...",
+    "color": "#ffc7c2"
+  },
+  "92": {
+    "text": "• Uses Excel occasionally (if organized) • Pins important chats • Mentally prioritizes leads",
+    "color": "#d9d9d9"
+  },
+  "93": {
+    "text": "• Scrolls through WhatsApp chats repeatedly • Saves contact numbers • Renames contacts (sometimes) • Writes notes in notebook/diary",
+    "color": "#d9d9d9"
+  },
+  "94": {
+    "text": "Registers, notebooks",
+    "color": "#c6faf6"
+  },
+  "95": {
+    "text": "Excel sheets",
+    "color": "#c6faf6"
+  },
+  "96": {
+    "text": "• Staff discussions • Parent feedback",
+    "color": "#c6faf6"
+  },
+  "97": {
+    "text": "• Classroom observations • Past records",
+    "color": "#c6faf6"
+  },
+  "98": {
+    "text": "WhatsApp, Phone calls",
+    "color": "#cdf4d3"
+  },
+  "99": {
+    "text": "Referrals (parents/ students)",
+    "color": "#cdf4d3"
+  },
+  "100": {
+    "text": "Local advertising (flyers, bann...",
+    "color": "#cdf4d3"
+  },
+  "101": {
+    "text": "Local advertising (flyers, ban...",
+    "color": "#cdf4d3"
+  },
+  "102": {
+    "text": "Social media (occasional ly)",
+    "color": "#cdf4d3"
+  },
+  "103": {
+    "text": "WhatsApp chats",
+    "color": "#ffecbd"
+  },
+  "104": {
+    "text": "Phone calls",
+    "color": "#ffecbd"
+  },
+  "105": {
+    "text": "SMS (sometimes)",
+    "color": "#ffecbd"
+  },
+  "106": {
+    "text": "Saved message drafts (rarely)",
+    "color": "#ffecbd"
+  },
+  "107": {
+    "text": "In-person (walk-ins)",
+    "color": "#ffecbd"
+  },
+  "108": {
+    "text": "Trial class (physical space)",
+    "color": "#ffe0c2"
+  },
+  "109": {
+    "text": "teacher interaction",
+    "color": "#ffe0c2"
+  },
+  "110": {
+    "text": "Child's feedback (direct conversation)",
+    "color": "#ffe0c2"
+  },
+  "111": {
+    "text": "Parent discussions (friends/famil...",
+    "color": "#ffe0c2"
+  },
+  "112": {
+    "text": "Trial class (physical space)",
+    "color": "#ffe0c2"
+  },
+  "113": {
+    "text": "WhatsApp chat",
+    "color": "#ffc7c2"
+  },
+  "114": {
+    "text": "Phone Calls",
+    "color": "#ffc7c2"
+  },
+  "115": {
+    "text": "Call logs",
+    "color": "#ffc7c2"
+  },
+  "116": {
+    "text": "Chat history",
+    "color": "#ffc7c2"
+  },
+  "117": {
+    "text": "WhatsApp chat list",
+    "color": "#d9d9d9"
+  },
+  "118": {
+    "text": "Excel sheets (if used)",
+    "color": "#d9d9d9"
+  },
+  "119": {
+    "text": "WhatsApp chats",
+    "color": "#ffc2ec"
+  },
+  "120": {
+    "text": "Phone calls",
+    "color": "#ffc2ec"
+  },
+  "121": {
+    "text": "In-person visits",
+    "color": "#ffc2ec"
+  },
+  "122": {
+    "text": "Previous coversation history",
+    "color": "#ffc2ec"
+  },
+  "123": {
+    "text": "WhatsApp chats",
+    "color": "#dcccff"
+  },
+  "124": {
+    "text": "In-person visit",
+    "color": "#dcccff"
+  },
+  "125": {
+    "text": "Payment platforms (UPI/cash)",
+    "color": "#dcccff"
+  },
+  "126": {
+    "text": "• Paper forms / registers • Excel sheets",
+    "color": "#dcccff"
+  },
+  "127": {
+    "text": "WhatsApp groups",
+    "color": "#c2e5ff"
+  },
+  "128": {
+    "text": "Direct WhatsApp chats",
+    "color": "#c2e5ff"
+  },
+  "129": {
+    "text": "• Phone calls • In-person interaction",
+    "color": "#c2e5ff"
+  },
+  "130": {
+    "text": "Registers / Excel",
+    "color": "#c2e5ff"
+  },
+  "131": {
+    "text": "touchpoints",
+    "color": "#f3f7f6"
+  },
+  "132": {
+    "text": "• Phone contact list • Call Logs",
+    "color": "#d9d9d9"
+  },
+  "133": {
+    "text": "Notebook / diary",
+    "color": "#d9d9d9"
+  },
+  "134": {
+    "text": "Alert",
+    "color": "#ffecbd"
+  },
+  "135": {
+    "text": "Engaged",
+    "color": "#ffecbd"
+  },
+  "136": {
+    "text": "Slightly rushed",
+    "color": "#ffecbd"
+  },
+  "137": {
+    "text": "Evaluative",
+    "color": "#ffe0c2"
+  },
+  "138": {
+    "text": "Curious",
+    "color": "#ffe0c2"
+  },
+  "139": {
+    "text": "Focused",
+    "color": "#ffe0c2"
+  },
+  "140": {
+    "text": "Slightly uncertain",
+    "color": "#ffe0c2"
+  },
+  "141": {
+    "text": "Pressured",
+    "color": "#ffc7c2"
+  },
+  "142": {
+    "text": "• Frustrated • Persistent",
+    "color": "#ffc7c2"
+  },
+  "143": {
+    "text": "Hopeful",
+    "color": "#ffc2ec"
+  },
+  "144": {
+    "text": "Anxious",
+    "color": "#ffc2ec"
+  },
+  "145": {
+    "text": "Uncertain",
+    "color": "#ffc2ec"
+  },
+  "146": {
+    "text": "Relieved",
+    "color": "#dcccff"
+  },
+  "147": {
+    "text": "Satisfied",
+    "color": "#dcccff"
+  },
+  "148": {
+    "text": "Busy",
+    "color": "#dcccff"
+  },
+  "149": {
+    "text": "Slightly stressed",
+    "color": "#dcccff"
+  },
+  "150": {
+    "text": "Neutral",
+    "color": "#c2e5ff"
+  },
+  "151": {
+    "text": "Analytical",
+    "color": "#c2e5ff"
+  },
+  "152": {
+    "text": "Retention-focused",
+    "color": "#c2e5ff"
+  },
+  "153": {
+    "text": "feelings",
+    "color": "#f3f7f6"
+  },
+  "154": {
+    "text": "Ambitious",
+    "color": "#c6faf6"
+  },
+  "155": {
+    "text": "Growth-focused",
+    "color": "#c6faf6"
+  },
+  "156": {
+    "text": "Curious",
+    "color": "#c6faf6"
+  },
+  "157": {
+    "text": "Slightly concerned (about enrollment",
+    "color": "#c6faf6"
+  },
+  "158": {
+    "text": "Hopeful",
+    "color": "#cdf4d3"
+  },
+  "159": {
+    "text": "Optimistic",
+    "color": "#cdf4d3"
+  },
+  "160": {
+    "text": "Motivated",
+    "color": "#cdf4d3"
+  },
+  "161": {
+    "text": "Expectant",
+    "color": "#cdf4d3"
+  },
+  "162": {
+    "text": "Disorganized",
+    "color": "#d9d9d9"
+  },
+  "163": {
+    "text": "• Frustrated • Tired",
+    "color": "#d9d9d9"
+  },
+  "164": {
+    "text": "Responsive",
+    "color": "#ffecbd"
+  },
+  "165": {
+    "text": "Repetitive",
+    "color": "#ffc7c2"
+  },
+  "166": {
+    "text": "Overwhelmed",
+    "color": "#d9d9d9"
+  },
+  "167": {
+    "text": "Outcome-focused",
+    "color": "#ffc2ec"
+  },
+  "168": {
+    "text": "Slightly disconnected",
+    "color": "#c2e5ff"
+  },
+  "169": {
+    "text": "• Fill empty seats • Maintain batch balance • Ensure steady revenue • Increase admissions",
+    "color": "#c6faf6"
+  },
+  "170": {
+    "text": "• Improve visibility • Avoid last-minute rush • Plan admissions better",
+    "color": "#c6faf6"
+  },
+  "171": {
+    "text": "• Increase number of inquiries • Reach more parents • Fill batches quickly • Improve local visibility",
+    "color": "#cdf4d3"
+  },
+  "172": {
+    "text": "• Get quality leads (serious parents) • Reduce reliance on chance referrals • Maintain steady inquiry flow",
+    "color": "#cdf4d3"
+  },
+  "173": {
+    "text": "• Respond quickly • Provide clear and correct information • Keep parent engaged...",
+    "color": "#ffecbd"
+  },
+  "174": {
+    "text": "• Avoid losing the lead • Handle multiple inquiries efficiently • Maintain professional communication",
+    "color": "#ffecbd"
+  },
+  "175": {
+    "text": "• Match student to correct batch • Build trust with the...",
+    "color": "#ffe0c2"
+  },
+  "176": {
+    "text": "• Provide relevant and accurate suggestions • Understand seriousness of...",
+    "color": "#ffe0c2"
+  },
+  "177": {
+    "text": "• Reduce back-and- forth later",
+    "color": "#ffe0c2"
+  },
+  "178": {
+    "text": "• Convert interested leads into admissions • Keep parents engaged • Remind them before they lose inter...",
+    "color": "#ffc7c2"
+  },
+  "179": {
+    "text": "• Reduce drop-offs • Close admissions faster • Stay consistent with follow-ups",
+    "color": "#ffc7c2"
+  },
+  "180": {
+    "text": "• Close the admission successfully • Fill the available seat • Avoid losing the lead at final stage • Ensure parent is confident",
+    "color": "#ffc2ec"
+  },
+  "181": {
+    "text": "• Complete confirmation quickly • Maximize conversions • Maintain professional impression",
+    "color": "#ffc2ec"
+  },
+  "182": {
+    "text": "• Complete enrollment smoothly • Avoid errors in data • Confirm payment securely • Assign correct batch",
+    "color": "#dcccff"
+  },
+  "183": {
+    "text": "• Finish process quickly • Ensure parent clarity • Maintain organized records",
+    "color": "#dcccff"
+  },
+  "184": {
+    "text": "• Maintain smooth daily operations • Keep parents informed • Ensure timely fee collection • Manage batches efficiently",
+    "color": "#c2e5ff"
+  },
+  "185": {
+    "text": "• Maintain student satisfaction • Reduce confusion/miscommunication • Retain students long-term",
+    "color": "#c2e5ff"
+  },
+  "186": {
+    "text": "goals",
+    "color": "#f3f7f6"
+  },
+  "187": {
+    "text": "• Keep track of all inquiries • Identify serious leads • Avoid missing potential students • Stay organized",
+    "color": "#d9d9d9"
+  },
+  "188": {
+    "text": "• Know current admission pipeline • Prioritize follow-ups • Improve conversion chances",
+    "color": "#d9d9d9"
+  },
+  "189": {
+    "text": "• No clear capacity visibility • No real-time batch performance tracking • No demand forecasting • Reactive planning • Depends on intuition",
+    "color": "#c6faf6"
+  },
+  "190": {
+    "text": "• No structured targets • Limited data insights",
+    "color": "#c6faf6"
+  },
+  "191": {
+    "text": "• High dependency on word-of-mouth • No control over lead quality • Effort doesn't always convert to results",
+    "color": "#cdf4d3"
+  },
+  "192": {
+    "text": "• Risk of missing messages • Inconsistent communication quality • Time-consuming manual responses",
+    "color": "#ffecbd"
+  },
+  "193": {
+    "text": "• Hard to track who was contacted • Repetitive effort • Low response rate",
+    "color": "#ffc7c2"
+  },
+  "194": {
+    "text": "• No clarity on which leads are serious • Last-minute drop-offs • Manual coordination for confirmation • No system to lock seats • Difficulty managing multiple confirmations",
+    "color": "#ffc2ec"
+  },
+  "195": {
+    "text": "• Uncertain conversion tracking • Dependence on timing and luck",
+    "color": "#ffc2ec"
+  },
+  "196": {
+    "text": "• Manual data entry • Back-and-forth communication • Missing or incorrect information • No standardized onboarding process • Time-consuming coordination",
+    "color": "#dcccff"
+  },
+  "197": {
+    "text": "• Risk of errors • No centralized record system",
+    "color": "#dcccff"
+  },
+  "198": {
+    "text": "• Scattered communication across chats/groups • Repetitive messaging • No centralized system • Hard to track attendance and payments • High manual effort",
+    "color": "#c2e5ff"
+  },
+  "199": {
+    "text": "• Difficult to scale operations • Miscommunication risks",
+    "color": "#c2e5ff"
+  },
+  "200": {
+    "text": "• Forgetting to follow up • No reminder system • No structured timing for follow-ups • Parents lose interest over time",
+    "color": "#ffc7c2"
+  },
+  "201": {
+    "text": "• Same questions repeated multiple times • No standard response format • Delayed replies during busy hours • Conversations scattered acro...",
+    "color": "#ffecbd"
+  },
+  "202": {
+    "text": "• Repetitive effort for every new inquiry • Hard to compare leads",
+    "color": "#ffe0c2"
+  },
+  "203": {
+    "text": "• Leads get buried in chats • No centralized system • No lead status tracking • Difficult to prioritize leads",
+    "color": "#d9d9d9"
+  },
+  "204": {
+    "text": "• No visibility of pipeline • High dependency on memory • Easy to miss or forget leads",
+    "color": "#d9d9d9"
+  },
+  "205": {
+    "text": "• No structured way to capture information • Details get lost in chats • Has to re-ask questions if context is missed • Difficult to track multiple leads m...",
+    "color": "#ffe0c2"
+  },
+  "206": {
+    "text": "• Leads come from multiple scattered sources • No central system to capture inquiries • No idea which channel works best • Inconsistent flow of inquiries",
+    "color": "#cdf4d3"
+  },
+  "207": {
+    "text": "Pain Points",
+    "color": "#f3f7f6"
+  },
+  "208": {
+    "text": "• Batch performance dashboard • Seat tracking system • Demand forecasting • Admission planning tools • Data-driven insights",
+    "color": "#c6faf6"
+  },
+  "209": {
+    "text": "• Automated follow-ups • Reminder system • Follow-up scheduling • Engagement tracking • Timely nudges",
+    "color": "#ffc7c2"
+  },
+  "210": {
+    "text": "• Lead scoring system • Conversion tracking • Seat management system • Confirmation workflows • Real-time availability visibility",
+    "color": "#ffc2ec"
+  },
+  "211": {
+    "text": "• Digital onboarding system • Structured enrollment flow • Automated data capture • Payment integration • Centralized student records",
+    "color": "#dcccff"
+  },
+  "212": {
+    "text": "opportunities",
+    "color": "#f3f7f6"
+  },
+  "213": {
+    "text": "• Automated replies • FAQ templates • Standardized responses • Chat assistance tools • Faster response systems",
+    "color": "#ffecbd"
+  },
+  "214": {
+    "text": "• Centralized communication system • Automated reminders • Attendance & fee tracking tools • Dashboard for operations • Streamlined parent communication",
+    "color": "#c2e5ff"
+  },
+  "215": {
+    "text": "• Centralized lead capture system • Lead source tracking • Digital discovery platform • Consistent lead pipeline • Visibility across channels",
+    "color": "#cdf4d3"
+  },
+  "216": {
+    "text": "• Structured inquiry forms • Lead profile system • Data capture tools • Smart batch recommendations • Organized conversation tracking",
+    "color": "#ffe0c2"
+  },
+  "217": {
+    "text": "• CRM/dashboard system • Lead status tagging • Centralized lead view • Searchable lead database • Pipeline visualization",
+    "color": "#d9d9d9"
+  }
+}

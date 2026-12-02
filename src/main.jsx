@@ -453,10 +453,9 @@ function SaarthiSpectrumCard({ theme }) {
 }
 
 function SaarthiSpectrum() {
-  return <details className="saarthi-spectrum-disclosure">
-    <summary><span>Spectrum analysis</span><span className="saarthi-spectrum-disclosure-icon" aria-hidden="true" /></summary>
+  return <>
     <div className="saarthi-spectrum-cards">{saarthiSpectrum.map(theme => <SaarthiSpectrumCard key={theme.theme} theme={theme} />)}</div>
-  </details>
+  </>
 }
 
 function SaarthiStakeholderMap() {
@@ -465,15 +464,14 @@ function SaarthiStakeholderMap() {
     { level: 'Secondary', items: ['Government', 'Tourism Companies', 'Educational Institutions', 'NGOs', 'Auto / cab drivers'] },
     { level: 'Tertiary', items: ['International Heritage Bodies', 'UNESCO'] },
   ]
-  return <details className="saarthi-spectrum-disclosure">
-    <summary><span>Stakeholders</span><span className="saarthi-spectrum-disclosure-icon" aria-hidden="true" /></summary>
+  return <>
     <div className="saarthi-stakeholders">
     {groups.map(group => <section className="saarthi-stakeholders-tier" key={group.level} aria-label={`${group.level} stakeholders`}>
       <h5>{group.level}</h5>
       <ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul>
     </section>)}
     </div>
-  </details>
+  </>
 }
 
 function SaarthiHypothesisStatement({ label, belief, reason, preferred }) {
@@ -490,8 +488,7 @@ function SaarthiHypothesisStatement({ label, belief, reason, preferred }) {
 }
 
 function SaarthiHypothesis() {
-  return <details className="saarthi-spectrum-disclosure">
-    <summary><span>Hypothesis</span><span className="saarthi-spectrum-disclosure-icon" aria-hidden="true" /></summary>
+  return <>
     <div className="saarthi-hypothesis-fit" role="region" aria-label="Hypothesis development">
       <div className="saarthi-hypothesis-flow saarthi-hypothesis-replica">
         <svg className="saarthi-hypothesis-connections" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true">
@@ -523,7 +520,7 @@ function SaarthiHypothesis() {
         <SaarthiHypothesisStatement label="Reframed hypothesis" preferred belief="empowering locals to lead cultural initiatives (e.g., festivals, community-led tours, and artisan markets) will foster a stronger sense of belonging," reason="it re-establishes heritage as a source of shared identity and a unique business differentiator that is worth protecting." />
       </div>
     </div>
-  </details>
+  </>
 }
 
 function SaarthiPersona() {
@@ -554,8 +551,7 @@ function SaarthiPersona() {
       'Create community volunteer groups for elderly assistance.',
     ] },
   ]
-  return <details className="saarthi-spectrum-disclosure">
-    <summary><span>Persona</span><span className="saarthi-spectrum-disclosure-icon" aria-hidden="true" /></summary>
+  return <>
     <div className="saarthi-persona">
       <header className="saarthi-persona-profile">
         <div className="saarthi-persona-portrait"><img src="/assets/saarthi-dadiji-persona.png" alt="Dadi ji seated with her hands joined in prayer" loading="lazy" /></div>
@@ -575,7 +571,7 @@ function SaarthiPersona() {
         <h6>{section.title}</h6><ul>{section.items.map(item => <li key={item}>{item}</li>)}</ul>
       </section>)}</div>
     </div>
-  </details>
+  </>
 }
 
 function SaarthiAsIsJourney() {
@@ -601,12 +597,11 @@ function SaarthiAsIsJourney() {
     window.addEventListener('keydown', onKey)
     return () => { document.body.style.overflow = overflow; window.removeEventListener('keydown', onKey); previousFocus?.focus() }
   }, [expanded])
-  return <details className="saarthi-spectrum-disclosure">
-    <summary><span>As-is journey map</span><span className="saarthi-spectrum-disclosure-icon" aria-hidden="true" /></summary>
+  return <>
     <p className="saarthi-journey-scroll-hint">Scroll to explore · Click any box or the feelings graph to expand</p>
     <div className="saarthi-original-journey-scroll" role="region" aria-label="Scrollable as-is journey map" tabIndex={0}>
       <div className="saarthi-journey-interactive-board">
-        <object className="saarthi-original-journey" data={saarthiAsIsJourney} type="image/svg+xml" aria-label="As-is journey map in its original arrow-led layout" />
+        <img className="saarthi-original-journey" src={saarthiAsIsJourney} loading="lazy" alt="As-is journey map in its original arrow-led layout" />
         {journeyInteractions.headings.map((heading,index) => <span key={heading.name} className="saarthi-journey-stage-label" style={{ left: `${heading.left}%`, top: '0.8%', width: `${index === 0 ? (journeyInteractions.headings[1].left - heading.left) * .94 : index === journeyInteractions.headings.length - 1 ? (heading.left - journeyInteractions.headings[index - 1].left) * .94 : Math.min(heading.left - journeyInteractions.headings[index - 1].left, journeyInteractions.headings[index + 1].left - heading.left) * .94}%`, background: ['#ffc2ec','#d9ccff','#bde3ff','#c7faf5','#ccf5d3','#ffedbd','#ffe0c2','#ffc7c2','#d9d9d9'][index] }}>{heading.name}</span>)}
         {journeyInteractions.cards.map((card,index) => <button type="button" className="saarthi-journey-hotspot" key={index} style={{ left: `${card.left}%`, top: `${card.top}%`, width: `${card.width}%`, height: `${card.height}%` }} aria-label={`Expand: ${card.text.replace(/\s+/g, ' ').slice(0,100)}`} onClick={() => setExpanded(card)} />)}
         <button type="button" className="saarthi-journey-graph-hotspot" aria-label="Expand the full feelings graph" onClick={() => setExpanded({ graph: true })} />
@@ -618,7 +613,7 @@ function SaarthiAsIsJourney() {
         {expanded.graph ? <><h4>Feelings throughout the journey</h4><object className="saarthi-expanded-feelings" data={`${saarthiAsIsJourney}#svgView(viewBox(0,4500,18870.578125,2162))`} type="image/svg+xml" aria-label="Full emotional journey curve" /><div className="saarthi-feelings-stage-legend">{journeyInteractions.headings.map(heading => <span key={heading.name}>{heading.name}</span>)}</div></> : <p>{expanded.text.replace(/\s+/g, ' ').trim()}</p>}
       </div>
     </div>}
-  </details>
+  </>
 }
 
 function SaarthiAffinity() {
@@ -645,8 +640,7 @@ function SaarthiAffinity() {
     return () => { document.body.style.overflow = overflow; window.removeEventListener('keydown', onKey); previousFocus?.focus() }
   }, [expanded])
   const scale = .2
-  return <details className="saarthi-spectrum-disclosure">
-    <summary><span>Affinity map</span><span className="saarthi-spectrum-disclosure-icon" aria-hidden="true" /></summary>
+  return <>
     <p className="saarthi-journey-scroll-hint">Select a cluster to explore its notes</p>
     <div className="saarthi-affinity-overview" aria-label="Affinity wall cluster overview">
       {saarthiAffinity.map(group => <button type="button" className="saarthi-affinity-cluster" key={group.title} onClick={() => setExpanded({ group })} aria-label={`Explore ${group.title}, ${group.notes.length} notes`}>
@@ -663,7 +657,7 @@ function SaarthiAffinity() {
         {expanded.group ? <div className="saarthi-affinity-expanded-notes">{expanded.group.notes.map((note,index) => <button type="button" key={index} style={{ background: note.color }} onClick={() => setExpanded({ note, title: expanded.group.title, group: undefined, parentGroup: expanded.group })}>{note.text}</button>)}</div> : <p>{expanded.note.text}</p>}
       </div>
     </div>}
-  </details>
+  </>
 }
 
 function SaarthiInsights() {
@@ -682,8 +676,7 @@ function SaarthiInsights() {
     window.addEventListener('keydown', onKey)
     return () => { document.body.style.overflow = overflow; window.removeEventListener('keydown', onKey); previousFocus?.focus() }
   }, [selected])
-  return <details className="saarthi-spectrum-disclosure">
-    <summary><span>Insights</span><span className="saarthi-spectrum-disclosure-icon" aria-hidden="true" /></summary>
+  return <>
     <p className="saarthi-journey-scroll-hint">Six insights · Select one to explore its context and supporting notes</p>
     <div className="saarthi-insights-grid">{saarthiInsights.map((item,index) => <button className="saarthi-insight-card" type="button" key={item.insight} onClick={() => setSelected(item)}>
       <span className="saarthi-insight-index">INSIGHT {String(index+1).padStart(2,'0')}</span>
@@ -699,18 +692,17 @@ function SaarthiInsights() {
         <section className="saarthi-insight-evidence"><h5>From the affinity wall</h5><div>{selected.evidence.map((note,index) => <article key={note}><span>{index === 0 ? 'SYNTHESIS' : 'SUPPORTING VOICE'}</span><p>{note}</p></article>)}</div></section>
       </div>
     </div>}
-  </details>
+  </>
 }
 
 function SaarthiNarrative() {
-  return <details className="saarthi-spectrum-disclosure" open>
-    <summary><span>Narrative</span><span className="saarthi-spectrum-disclosure-icon" aria-hidden="true" /></summary>
+  return <>
     <section className="saarthi-narrative" aria-labelledby="saarthi-narrative-title">
     <p className="saarthi-overline">FINAL NARRATIVE</p>
     <h4 id="saarthi-narrative-title">{saarthiNarrative.title}</h4>
     <div className="saarthi-narrative-copy">{saarthiNarrative.paragraphs.map((paragraph,index) => <p key={index}>{paragraph}</p>)}</div>
   </section>
-  </details>
+  </>
 }
 
 function SaarthiStoryboard() {
@@ -729,8 +721,7 @@ function SaarthiStoryboard() {
     window.addEventListener('keydown', onKey)
     return () => { document.body.style.overflow = overflow; window.removeEventListener('keydown', onKey); previousFocus?.focus() }
   }, [expanded])
-  return <details className="saarthi-spectrum-disclosure" open>
-    <summary><span>Storyboard</span><span className="saarthi-spectrum-disclosure-icon" aria-hidden="true" /></summary>
+  return <>
     <button className="saarthi-storyboard-preview" type="button" onClick={() => setExpanded(true)} aria-label="Expand Dadiji’s Saarthi storyboard">
       <img src="/assets/saarthi-storyboard.png" alt="Fifteen-panel storyboard following Dadiji from introduction to Saarthi and WhatsApp updates through transport, volunteer assistance, darshan, prasad and her return home" loading="lazy" />
       <span>View storyboard ↗</span>
@@ -741,7 +732,7 @@ function SaarthiStoryboard() {
         <div className="saarthi-storyboard-scroll"><img src="/assets/saarthi-storyboard.png" alt="Complete Saarthi storyboard, in original panel order" /></div>
       </div>
     </div>}
-  </details>
+  </>
 }
 
 function SaarthiTouchpointArtwork({ item }) {
@@ -765,8 +756,7 @@ function SaarthiServiceTouchpoints() {
     window.addEventListener('keydown', onKey)
     return () => { document.body.style.overflow = overflow; window.removeEventListener('keydown', onKey); previousFocus?.focus() }
   }, [selected])
-  return <details className="saarthi-spectrum-disclosure">
-    <summary><span>Service touchpoints</span><span className="saarthi-spectrum-disclosure-icon" aria-hidden="true" /></summary>
+  return <>
     <div className="saarthi-tp-groups">{saarthiTouchpoints.map(group => <section className={`saarthi-tp-group${group.name === 'People' ? ' is-people' : ''}`} key={group.name}>
       <h4>{group.name}</h4>
       <div className="saarthi-tp-items">{group.items.map(item => <button type="button" key={item.name} className="saarthi-tp-item" onClick={() => setSelected({ ...item, group: group.name })} aria-label={`Explore ${item.name}`}>
@@ -782,7 +772,7 @@ function SaarthiServiceTouchpoints() {
         <p>{selected.description}</p>
       </div>
     </div>}
-  </details>
+  </>
 }
 
 function SaarthiBlueprintArtwork() {
@@ -812,8 +802,7 @@ function SaarthiBlueprint() {
     window.addEventListener('keydown', onKey)
     return () => { document.body.style.overflow = overflow; window.removeEventListener('keydown', onKey); previousFocus?.focus() }
   }, [expanded])
-  return <details className="saarthi-spectrum-disclosure">
-    <summary><span>Service blueprint</span><span className="saarthi-spectrum-disclosure-icon" aria-hidden="true" /></summary>
+  return <>
     <div className="saarthi-blueprint-toolbar"><p>Scroll horizontally · Select a box to read it</p><button type="button" onClick={() => setExpanded({ whole: true })}>View full blueprint ↗</button></div>
     <div className="saarthi-blueprint-scroll" role="region" aria-label="Scrollable service blueprint" tabIndex={0}>
       <div className="saarthi-blueprint-board" onClick={() => setExpanded({ whole: true })}>
@@ -827,14 +816,13 @@ function SaarthiBlueprint() {
         {expanded.whole ? <SaarthiBlueprintArtwork /> : <p>{expanded.text}</p>}
       </div>
     </div>}
-  </details>
+  </>
 }
 
 function SaarthiBrandArchitecture() {
   const [active, setActive] = useState(0)
   const selected = saarthiBrand.interfaces[active]
-  return <details className="saarthi-spectrum-disclosure">
-    <summary><span>Brand architecture</span><span className="saarthi-spectrum-disclosure-icon" aria-hidden="true" /></summary>
+  return <>
     <div className="saarthi-brand">
       <header className="saarthi-brand-intro">
         <div className="saarthi-brand-logo"><img src="/assets/saarthi-brand-logo.png" alt="Saarthi — जो साथ निभाए" loading="lazy" /></div>
@@ -880,7 +868,50 @@ function SaarthiBrandArchitecture() {
         <div className="saarthi-brand-taglines">{saarthiBrand.taglines.map(group => <article key={group.audience}><h5>{group.audience}</h5>{group.lines.map(line => <p lang="hi" key={line}>{line}</p>)}</article>)}</div>
       </section>
     </div>
-  </details>
+  </>
+}
+
+const saarthiJourneyStops = [
+  ['Spectrum analysis', SaarthiSpectrum],
+  ['Stakeholders', SaarthiStakeholderMap],
+  ['Hypothesis', SaarthiHypothesis],
+  ['Affinity map', SaarthiAffinity],
+  ['Insights', SaarthiInsights],
+  ['Persona', SaarthiPersona],
+  ['As-is journey map', SaarthiAsIsJourney],
+  ['Narrative', SaarthiNarrative],
+  ['Storyboard', SaarthiStoryboard],
+  ['Service touchpoints', SaarthiServiceTouchpoints],
+  ['Service blueprint', SaarthiBlueprint],
+  ['Brand architecture', SaarthiBrandArchitecture],
+]
+
+function SaarthiProcessTimeline() {
+  return <nav className="saarthi-process-index case-wrap" aria-label="Journey timeline">
+      <ol role="list">
+        {saarthiJourneyStops.map(([title], index) => <li key={title}>
+          <a href={`#saarthi-stop-${index + 1}`}>
+            <span className="saarthi-process-marker" aria-hidden="true" />
+            <span>{title}</span>
+          </a>
+        </li>)}
+      </ol>
+  </nav>
+}
+
+function SaarthiProcessJourney() {
+  return <div className="saarthi-process-flow">
+    {saarthiJourneyStops.map(([title, Content], index) => {
+      const id = `saarthi-stop-${index + 1}`
+      return <section key={title} id={id} className="saarthi-process-detail" tabIndex={-1} aria-labelledby={`${id}-title`}>
+        <header className="saarthi-process-detail-header">
+          <p className="saarthi-process-step">Step {index + 1} of {saarthiJourneyStops.length}</p>
+          <h3 id={`${id}-title`}>{title}</h3>
+        </header>
+        <div className="saarthi-process-artifact"><Content /></div>
+      </section>
+    })}
+  </div>
 }
 
 function SaarthiCaseStudy({ project }) {
@@ -891,11 +922,6 @@ function SaarthiCaseStudy({ project }) {
     event.currentTarget.volume = 1
     filmAudioInitialized.current = true
   }
-  const stages = [
-    { id: 'research', phase: 'Research', title: 'Understanding the Experience', headline: 'A temple visit is more than just reaching the destination.', artifacts: ['Spectrum analysis', 'Stakeholders', 'Hypothesis'] },
-    { id: 'synthesis', phase: 'Synthesis', title: 'Identifying the Gaps', artifacts: ['Affinity map', 'Insights', 'Persona', 'As-is journey map'] },
-    { id: 'solutioning', phase: 'Solutioning', title: 'Shaping a Supported Journey', artifacts: ['Narrative', 'Storyboard', 'Service touch points', 'Service blueprint', 'Brand architecture'] },
-  ]
   return <main className="saarthi-page saarthi-case-study" id="project-page-top">
     <Navigation />
     <header className="saarthi-hero case-wrap">
@@ -912,24 +938,15 @@ function SaarthiCaseStudy({ project }) {
       <div className="saarthi-overview-copy"><p>Saarthi is a service concept designed to make temple visits more accessible, comfortable, and convenient for elderly devotees. It brings together digital information, transportation, volunteer assistance, and on-ground facilities to create a more supported temple experience.</p><p>The goal is to make every stage of a temple visit easier, from planning the journey and reaching the temple to experiencing darshan and returning home.</p></div>
     </section>
 
+    <SaarthiProcessTimeline />
     <section className="saarthi-journey case-wrap" aria-labelledby="saarthi-journey-title">
       <div className="saarthi-section-heading"><p className="saarthi-overline">THE JOURNEY OF MAKING SAARTHI</p><h2 id="saarthi-journey-title">From understanding the challenges of temple visits to designing a service that brings people, information, and infrastructure together.</h2></div>
-      <div className="saarthi-stages">{stages.map(stage => <details className="saarthi-process-section saarthi-phase-disclosure" key={stage.id} aria-labelledby={`saarthi-${stage.id}-title`}>
-        <summary className="saarthi-process-heading"><div className="saarthi-phase-heading-copy">
-          <p className="saarthi-overline">{stage.phase}</p>
-          <h3 id={`saarthi-${stage.id}-title`}>{stage.title}</h3>
-          {stage.headline && <h4>{stage.headline}</h4>}
-        </div><span className="saarthi-phase-toggle" aria-hidden="true" /></summary>
-
-        <div className="saarthi-process-artifacts">{stage.artifacts.map(label => <div className="saarthi-process-artifact" key={label}>
-          {!['Spectrum analysis', 'Stakeholders', 'Hypothesis', 'Persona', 'As-is journey map', 'Affinity map', 'Insights', 'Narrative', 'Storyboard', 'Service blueprint', 'Brand architecture', 'Service touch points'].includes(label) && <h4>{label}</h4>}
-          {stage.id === 'research' && label === 'Spectrum analysis' ? <SaarthiSpectrum /> : stage.id === 'research' && label === 'Stakeholders' ? <SaarthiStakeholderMap /> : stage.id === 'research' && label === 'Hypothesis' ? <SaarthiHypothesis /> : label === 'Brand architecture' ? <SaarthiBrandArchitecture /> : label === 'Service blueprint' ? <SaarthiBlueprint /> : label === 'Storyboard' ? <SaarthiStoryboard /> : label === 'Narrative' ? <SaarthiNarrative /> : label === 'Insights' ? <SaarthiInsights /> : label === 'Affinity map' ? <SaarthiAffinity /> : label === 'Persona' ? <SaarthiPersona /> : label === 'As-is journey map' ? <SaarthiAsIsJourney /> : label === 'Service touch points' ? <SaarthiServiceTouchpoints /> : <SaarthiArtifact label={label} />}
-        </div>)}</div>
-      </details>)}</div>
+      <a className="saarthi-process-skip" href="#saarthi-film-title">Skip to the ad</a>
+      <SaarthiProcessJourney />
     </section>
 
     <section className="saarthi-film case-wrap" aria-labelledby="saarthi-film-title">
-      <div className="saarthi-section-heading"><p className="saarthi-overline">THE FINAL FILM</p><h2 id="saarthi-film-title">Experience Saarthi</h2><p>A guided temple experience, designed around care, comfort, and companionship.</p></div>
+      <div className="saarthi-section-heading"><p className="saarthi-overline">THE FINAL FILM</p><h2 id="saarthi-film-title" tabIndex={-1}>Experience Saarthi</h2><p>A guided temple experience, designed around care, comfort, and companionship.</p></div>
       <video className="saarthi-final-video" controls playsInline muted={false} onPlay={initializeFilmAudio} preload="metadata" poster={project.image} aria-label="Saarthi final video advertisement"><source src="/assets/saarthi-final-film-audio-fixed.mp4" type="video/mp4" />Your browser does not support the video element.</video>
     </section>
 
@@ -978,6 +995,19 @@ function TrailTagCaseStudy({ project }) {
   const basicContent = {
     'Context & research': ['Field research involved trekking to observe how hikers navigate steep terrain, decide at forks, and move together.'],
     'Users & their needs': ["Guidance needs to work without occupying a hiker’s hands or requiring them to look at a screen."],
+    'Key insights': [
+      'On steep terrain, hikers need to keep their attention on their footing. A cue delivered through the wearable can be felt while they keep moving.',
+      'Forks are points where guidance matters most. A marker placed near a decision point can connect the cue to a specific location on the trail.',
+      'Established trails and temporary routes need different kinds of markers. Fixed beacons serve recurring routes, while portable beacons can mark a detour or hazard.',
+    ],
+    'Ideation': [
+      'The design explored three roles for the system: carrying guidance on the body, marking established trails, and letting hikers mark a location as they go.',
+      'Light and vibration give the wearable two ways to signal proximity. The physical markers give those signals a location on the trail.',
+    ],
+    'Concept development': [
+      'The concept took shape as three connected devices. An adjustable receiver band delivers the cue, a fixed beacon marks an established route, and a portable beacon can be carried and placed when needed.',
+      'The two beacons have forms suited to how they are used. The fixed beacon has a stable conical body, while the portable beacon combines a carry handle with ground stakes.',
+    ],
     'System overview': ['Trail Tags send guidance signals to a wearable receiver. Portable markers let hikers mark locations and extend routes.'],
     'Receiver band': ['An adjustable arm-worn receiver turns Tag proximity into light and vibration, without asking the hiker to look at a screen.'],
     'Pre-placed beacon': ['Permanent, solar-powered infrastructure. A stable conical form supports ground or tree installation along established trails.'],
@@ -985,6 +1015,10 @@ function TrailTagCaseStudy({ project }) {
     'Interaction flow': ['Navigate — Feel the route through light and vibration.', 'Trigger — Passing a Tag records your progress.', 'Mark a route — Place a portable Tag to mark a point or a new route.', 'Complete — Reach the end of the trail.', 'Reflect — Review your route and key points after the hike.'],
     'Prototypes': ['Three prototypes share one language: solar-powered, trail-tough, and readable without a complex screen.'],
     'Testing & refinement': ['BLE testing established communication range and proximity detection before hardware development.', 'Breadboard prototyping checked how LEDs, vibration motors, power, and control logic worked together.', 'The circuit and battery were integrated into a wearable enclosure, with testing focused on power management and runtime.'],
+    'Final experience': [
+      'As a hiker approaches a Trail Tag, the receiver band signals proximity through light and vibration. Passing the beacon marks progress on the route.',
+      'A portable beacon can mark a point worth returning to, a temporary route, or a hazard. After the hike, the route and its marked points can be reviewed.',
+    ],
   }
   const phases = [
     { id: 'research', label: 'Research', title: 'Understanding the trail', sections: ['Context & research', 'Users & their needs', 'Key insights'] },
@@ -1209,7 +1243,7 @@ function EnrolMeResearch({ section }) {
   </div>
   if (section === 'User personas') return <div className="enrolme-research-content enrolme-persona-cards">{enrolmeResearch.personas.map((persona,index) => <article className="enrolme-persona-card" key={persona.name}>
     <header className="enrolme-persona-landscape"><EnrolMePersonaPortrait index={index} /><div><span className="enrolme-persona-role">{['PARENT','INSTITUTE OWNER','ADMIN STAFF'][index]}</span><h5>{persona.name}</h5><p>{persona.meta}</p></div></header>
-    <div className="enrolme-persona-details enrolme-persona-details--visible">{[['Goals',persona.goals],['Behaviours',persona.behaviours],['Pain points',persona.pain]].map(([label,items]) => <section key={label}><h6>{label}</h6>{list(items)}</section>)}</div>
+    <div className="enrolme-persona-details enrolme-persona-details--visible" role="region" aria-label="Persona details" tabIndex={0}>{[['Goals',persona.goals],['Behaviours',persona.behaviours],['Pain points',persona.pain]].map(([label,items]) => <section key={label}><h6>{label}</h6>{list(items)}</section>)}</div>
   </article>)}</div>
   if (section === 'Parent / child as-is journey') return <EnrolMeParentJourney />
   if (section === 'Institute as-is journey') return <EnrolMeInstituteJourney />
@@ -1250,12 +1284,16 @@ function EnrolMeConceptImpact() {
 
 function EnrolMeCasePlaceholder({ project }) {
   const phases = [
-    { id: 'context', label: 'Business context', title: 'Understanding the platform and the challenge', sections: ['Tracksoft Solutions Pvt. Ltd.', 'Platform background & evolution', 'System components', 'Business challenge, goals & success metrics', 'Scope & boundaries'] },
-    { id: 'research', label: 'Research', title: 'Understanding the learning ecosystem', sections: ['Industry & competitive landscape', 'SWOT analysis', 'Stakeholders & target users', 'Primary research', 'User personas', 'Parent / child as-is journey', 'Institute as-is journey'] },
-    { id: 'synthesis', label: 'Synthesis', title: 'Connecting user needs with business opportunities', sections: ['Affinity map', 'Key research insights', 'Key insight', 'Ideation'] },
-    { id: 'solutioning', label: 'Solutioning', title: 'Shaping the discovery-to-enrollment experience', sections: ['Idea refinement, prioritisation & implementation order', 'Concept evaluation', 'Information architecture', 'Parent user flow', 'Institute user flow', 'Low-fidelity wireframes', 'High-fidelity mockups', 'Service blueprint'] },
-    { id: 'growth', label: 'Implementation & growth', title: 'Planning how the experience can grow', sections: ['Implementation roadmap', 'Marketing strategy', 'Branding strategy', 'Prototype & project links', 'Concept Features — Value Proposition — Business Impact'] },
+    { id: 'context', label: 'Business context', title: 'Understanding the platform and the challenge', Content: EnrolMeBusinessContext, sections: ['Tracksoft Solutions Pvt. Ltd.', 'Platform background & evolution', 'System components', 'Business challenge, goals & success metrics', 'Scope & boundaries'] },
+    { id: 'research', label: 'Research', title: 'Understanding the learning ecosystem', Content: EnrolMeResearch, sections: ['Industry & competitive landscape', 'SWOT analysis', 'Stakeholders & target users', 'Primary research', 'User personas', 'Parent / child as-is journey', 'Institute as-is journey'] },
+    { id: 'synthesis', label: 'Synthesis', title: 'Connecting user needs with business opportunities', Content: EnrolMeSynthesis, sections: ['Affinity map', 'Key research insights', 'Key insight', 'Ideation'] },
+    { id: 'solutioning', label: 'Solutioning', title: 'Shaping the discovery-to-enrollment experience', Content: EnrolMeSolutioning, sections: ['Idea refinement, prioritisation & implementation order', 'Concept evaluation', 'Information architecture', 'Parent user flow', 'Institute user flow', 'Low-fidelity wireframes', 'High-fidelity mockups', 'Service blueprint'] },
+    { id: 'growth', label: 'Implementation & growth', title: 'Planning how the experience can grow', Content: EnrolMeGrowth, sections: ['Implementation roadmap', 'Marketing strategy', 'Branding strategy', 'Prototype & project links', 'Concept Features — Value Proposition — Business Impact'] },
   ]
+  const specialSections = {
+    'Idea refinement, prioritisation & implementation order': EnrolMePrioritisation,
+    'Concept Features — Value Proposition — Business Impact': EnrolMeConceptImpact,
+  }
   return <main className="saarthi-page enrolme-skeleton" id="project-page-top">
     <Navigation />
     <header className="saarthi-hero case-wrap">
@@ -1274,16 +1312,31 @@ function EnrolMeCasePlaceholder({ project }) {
         <p>This business and product redesign explores how Enrol-Me can become a trusted, seamless, and user-friendly discovery and enrollment platform—helping parents confidently choose the right classes for their child while supporting institutes in managing enrollments.</p>
       </div>
     </section>
+    <nav className="enrolme-journey-timeline case-wrap" aria-label="Enrol-Me journey timeline">
+      <ol role="list">
+        {phases.map(({ id, label }) => <li key={id}>
+          <a href={`#enrolme-${id}`}><span aria-hidden="true" />{label}</a>
+        </li>)}
+      </ol>
+    </nav>
     <section className="saarthi-journey case-wrap" aria-labelledby="enrolme-journey-title">
       <div className="saarthi-section-heading"><p className="saarthi-overline">THE JOURNEY OF REDESIGNING ENROL-ME</p><h2 id="enrolme-journey-title" className="enrolme-skeleton-journey-title">From understanding the business and its users to shaping the platform’s next chapter.</h2></div>
-      <nav className="enrolme-skeleton-phases" aria-label="Case study phases">{phases.map(phase => <a href={`#enrolme-${phase.id}`} key={phase.id}>{phase.label}</a>)}</nav>
-      <div className="enrolme-skeleton-process">{phases.map(phase => <section className="enrolme-skeleton-phase" id={`enrolme-${phase.id}`} key={phase.id} aria-labelledby={`enrolme-${phase.id}-title`}>
-        <header><p className="saarthi-overline">{phase.label}</p><h3 id={`enrolme-${phase.id}-title`}>{phase.title}</h3></header>
-        <div className="enrolme-skeleton-sections">{phase.sections.map(title => <details className="enrolme-skeleton-disclosure" key={title}>
-          <summary><span>{title}</span><span className="enrolme-skeleton-toggle" aria-hidden="true" /></summary>
-          {phase.id === 'context' ? <EnrolMeBusinessContext section={title} /> : phase.id === 'research' ? <EnrolMeResearch section={title} /> : phase.id === 'synthesis' ? <EnrolMeSynthesis section={title} /> : title === 'Idea refinement, prioritisation & implementation order' ? <EnrolMePrioritisation /> : phase.id === 'solutioning' ? <EnrolMeSolutioning section={title} /> : title === 'Concept Features — Value Proposition — Business Impact' ? <EnrolMeConceptImpact /> : phase.id === 'growth' ? <EnrolMeGrowth section={title} /> : <div className="enrolme-skeleton-slot"><span>{title}</span><small>Content / visual placeholder</small></div>}
-        </details>)}</div>
-      </section>)}</div>
+      <div className="enrolme-skeleton-process">
+        {phases.map(({ id, label, title, Content, sections }) => <section key={id} id={`enrolme-${id}`} className="enrolme-journey-phase" tabIndex={-1} aria-labelledby={`enrolme-${id}-title`}>
+          <header className="enrolme-journey-phase-heading">
+            <p className="saarthi-overline">{label}</p>
+            <h3 id={`enrolme-${id}-title`}>{title}</h3>
+          </header>
+          {sections.map((section, index) => {
+            const stepId = `enrolme-${id}-${index + 1}`
+            const Step = specialSections[section] ?? Content
+            return <section className="enrolme-journey-step" id={stepId} key={section} tabIndex={-1} aria-labelledby={`${stepId}-title`}>
+              <h4 id={`${stepId}-title`}>{section}</h4>
+              <Step section={section} />
+            </section>
+          })}
+        </section>)}
+      </div>
     </section>
     <div className="enrolme-case-end case-wrap"><a className="enrolme-skeleton-back" href="/projects.html">← Back to projects</a></div>
   </main>
@@ -1291,33 +1344,38 @@ function EnrolMeCasePlaceholder({ project }) {
 
 function SelectedProjects() {
   const sectionRef = useRef(null)
+  const headingRef = useRef(null)
   const trackRef = useRef(null)
   const [activeProject, setActiveProject] = useState(0)
-  const [scrollProgress, setScrollProgress] = useState(0)
   const scrollProgressRef = useRef(0)
   const publishProgress = (next) => {
     scrollProgressRef.current = next
-    setScrollProgress(next)
+    setActiveProject(Math.round(next * (projects.length - 1)))
     window.dispatchEvent(new CustomEvent('project-gallery-progress', { detail: next }))
   }
   useEffect(() => {
+    const navigation = document.querySelector('.nav')
     const onWheel = (event) => {
       const section = sectionRef.current
-      if (!section || event.ctrlKey) return
+      const heading = headingRef.current
+      if (!section || !heading || event.ctrlKey) return
       const bounds = section.getBoundingClientRect()
-      const sectionIsInView = bounds.top < window.innerHeight && bounds.bottom > 0
-      if (!sectionIsInView) return
+      const viewportMidpoint = window.innerHeight / 2
+      if (bounds.top > viewportMidpoint || bounds.bottom < viewportMidpoint) return
       const horizontalInput = event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)
       const delta = horizontalInput ? (event.shiftKey ? event.deltaY : event.deltaX) : event.deltaY
       const progress = scrollProgressRef.current
       if (!delta || (delta > 0 && progress >= 1) || (delta < 0 && progress <= 0)) return
       event.preventDefault()
-      // Snap the section into place as it enters view, then use wheel input
-      // to move through the gallery without letting the page slip past it.
-      if (bounds.top > 1) window.scrollTo(0, window.scrollY + bounds.top)
+      const headingTop = heading.getBoundingClientRect().top
+      const navigationBottom = navigation?.getBoundingClientRect().bottom ?? 0
+      const scrollOffset = Math.min(bounds.top, headingTop - navigationBottom - 20)
+      if (Math.abs(scrollOffset) > 1) {
+        window.scrollTo({ top: window.scrollY + scrollOffset, behavior: 'instant' })
+        return
+      }
       const next = Math.max(0, Math.min(1, progress + delta / 1100))
       publishProgress(next)
-      setActiveProject(Math.round(next * (projects.length - 1)))
     }
     const section = sectionRef.current
     section?.addEventListener('wheel', onWheel, { passive: false })
@@ -1327,15 +1385,14 @@ function SelectedProjects() {
     const nextIndex = Math.max(0, Math.min(projects.length - 1, activeProject + direction))
     const next = nextIndex / (projects.length - 1)
     publishProgress(next)
-    setActiveProject(nextIndex)
   }
   const project = projects[activeProject]
   return <section className="work project-scroll-section" id="work" aria-labelledby="work-title" ref={sectionRef}>
     <h2 id="work-title" className="sr-only">Selected Work</h2>
     <div className="project-carousel">
-      <header className="project-stage-header">Selected projects</header>
+      <header className="project-stage-header" ref={headingRef}>Selected projects</header>
       <div className="project-track" ref={trackRef} aria-label="Selected projects">
-        <div className="project-gallery" style={{ width: `${projects.length * 100}%`, '--project-slide-width': `${100 / projects.length}%`, '--gallery-shift': `${-scrollProgress * ((projects.length - 1) / projects.length) * 100}%` }}>{projects.map((item, index) => <ProjectCard key={item.number} project={item} selected={index === activeProject} />)}</div>
+        <div className="project-gallery" style={{ width: `${projects.length * 100}%`, '--project-slide-width': `${100 / projects.length}%`, '--gallery-shift': `${(-activeProject * 100) / projects.length}%` }}>{projects.map((item, index) => <ProjectCard key={item.number} project={item} selected={index === activeProject} />)}</div>
       </div>
       <div className="project-selection-frame" aria-hidden="true" />
       <footer className="project-caption" aria-live="polite">
