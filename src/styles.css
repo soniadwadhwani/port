@@ -1537,19 +1537,130 @@ html,body,#root{background:#F3F7F6}
 @media(max-width:600px){.about-home-scroll .about-home-intro{grid-template-columns:minmax(0,1fr) 120px;gap:20px;margin-bottom:44px}.about-home-scroll .about-photo-sticky{padding:7px 7px 14px}}
 @media(prefers-reduced-motion:reduce){.about-home-scroll .about-photo-sticky{transition:none}}
 
-.trail-tag-case-study .trail-tag-phase{border-top:1px solid #c4c9c2;padding:36px 0}
-.trail-tag-case-study summary{display:flex;align-items:center;justify-content:space-between;gap:24px;list-style:none;cursor:pointer}
-.trail-tag-case-study summary::-webkit-details-marker{display:none}
-.trail-tag-case-study summary:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
-.trail-tag-case-study .trail-tag-phase h3{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:400;line-height:1.2;margin-top:14px}
-.trail-tag-case-study .trail-tag-toggle{position:relative;width:18px;height:18px;flex-shrink:0}
-.trail-tag-case-study .trail-tag-toggle:before,.trail-tag-case-study .trail-tag-toggle:after{content:'';position:absolute;left:1px;top:8px;width:16px;height:1px;background:currentColor}
-.trail-tag-case-study .trail-tag-toggle:after{transform:rotate(90deg)}
-.trail-tag-case-study details[open]>summary>.trail-tag-toggle:after{transform:rotate(0)}
-.trail-tag-case-study .trail-tag-artifacts{margin-top:32px}
-.trail-tag-case-study .trail-tag-artifacts>details{border-top:1px solid #d0d4ce}
-.trail-tag-case-study .trail-tag-artifacts summary{padding:24px 0;font-size:1.1rem}
-.trail-tag-case-study .trail-tag-pending{font-size:14px;opacity:.55;padding:16px 0 30px}
+.trail-tag-case-study img,.trail-tag-case-study .saarthi-hero-image{border-radius:8px}
+.trail-tag-case-study .saarthi-overview{padding-bottom:clamp(64px,8vw,112px)}
+.trail-tag-case-study .trail-tag-roadmap+.saarthi-journey{padding-top:clamp(72px,9vw,128px)}
+.trail-tag-case-study .trail-tag-roadmap ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.trail-tag-case-study .trail-tag-roadmap li{position:relative;min-width:0}
+.trail-tag-case-study .trail-tag-roadmap li:not(:last-child)::after{content:'';position:absolute;top:8px;left:50%;width:100%;border-top:1px solid #adb8ab;pointer-events:none}
+.trail-tag-case-study .trail-tag-roadmap a{position:relative;z-index:1;display:grid;justify-items:center;align-content:start;gap:9px;min-height:44px;text-align:center;padding:0 4px;color:#3d5c54;font-size:clamp(.75rem,1.6vw,.95rem);line-height:1.3}
+.trail-tag-case-study .trail-tag-roadmap a span{width:17px;height:17px;border:1px solid #627968;border-radius:50%;background:var(--background)}
+.trail-tag-case-study .trail-tag-roadmap a:is(:hover,:focus-visible) span{background:#3d5c54}
+.trail-tag-case-study .trail-tag-phases{margin-top:clamp(56px,8vw,100px)}
+.trail-tag-case-study .trail-tag-phase{scroll-margin-top:110px}
+.trail-tag-case-study .trail-tag-phase+.trail-tag-phase{margin-top:clamp(104px,13vw,180px)}
+.trail-tag-case-study .trail-tag-phase>header{padding-top:clamp(20px,3vw,34px);border-top:1px solid #b5c3b8}
+.trail-tag-case-study .trail-tag-phase>header .saarthi-overline{color:#3d5c54}
+.trail-tag-case-study .trail-tag-phase h3{max-width:24ch;font-size:clamp(2rem,4.2vw,3.5rem);font-weight:500;letter-spacing:-.035em;line-height:1.13;margin-top:12px}
+.trail-tag-case-study .trail-tag-artifact{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(24px,3.5vw,44px);margin-top:clamp(68px,9vw,120px)}
+.trail-tag-case-study .trail-tag-artifact>h4{font-size:clamp(1.35rem,2.5vw,1.9rem);font-weight:600;line-height:1.25;margin:0}
+.trail-tag-case-study .trail-tag-basic-content{max-width:60ch}
+.trail-tag-case-study .trail-tag-basic-content p{font-size:clamp(1rem,1.35vw,1.125rem);line-height:1.8;margin:0}
+.trail-tag-case-study .trail-tag-basic-content p+p{margin-top:18px}
+.trail-tag-case-study .trail-tag-source-figure{margin:30px 0 0}
+.trail-tag-case-study .trail-tag-source-figure img{display:block;width:100%;height:auto}
+.trail-tag-case-study .trail-tag-source-figure img.trail-tag-sketches{max-width:950px;filter:grayscale(1) contrast(1.45);mix-blend-mode:multiply}
+.trail-tag-case-study .trail-tag-source-figure figcaption{margin-top:8px;font-size:.825rem;line-height:1.5}
+.trail-tag-case-study .trail-tag-photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);align-items:start;margin-top:36px}
+.trail-tag-case-study .trail-tag-photo-grid .trail-tag-source-figure{margin:0}
+.trail-tag-case-study .trail-tag-photo-grid img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.trail-tag-case-study .trail-tag-photo-grid img[src*="trail-tag-demo-1"],.trail-tag-case-study .trail-tag-photo-grid img[src*="trail-tag-demo-4"]{object-position:center 42%}
+.trail-tag-case-study .trail-tag-source-figure img.trail-tag-sketches{aspect-ratio:16/9;object-fit:contain}
 .trail-tag-case-study .trail-tag-end{padding-bottom:70px}
-.trail-tag-case-study .trail-tag-basic-content{max-width:800px;padding:0 0 26px}
-.trail-tag-case-study .trail-tag-basic-content p{font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.75;margin:0 0 16px}
+@media(max-width:700px){.trail-tag-case-study .trail-tag-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trail-tag-case-study .trail-tag-artifact[id]{scroll-margin-top:110px}
+.trail-tag-case-study .trail-tag-matrix-intro{max-width:760px;margin-bottom:20px;line-height:1.7}
+.trail-tag-case-study .trail-tag-matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.trail-tag-case-study .trail-tag-matrix section{padding:clamp(16px,3vw,28px);border:1px solid #c4d2c6;border-radius:8px;background:#eaf1eb}
+.trail-tag-case-study .trail-tag-matrix h5{font-size:1.05rem;margin:0 0 16px}
+.trail-tag-case-study .trail-tag-flow-heading{font-size:1rem;margin:24px 0 0}
+.trail-tag-case-study .trail-tag-flow{display:flex;margin:32px 0 40px;padding:0;list-style:none}
+.trail-tag-case-study .trail-tag-flow li{display:flex;flex:1;align-items:center;min-width:0}
+.trail-tag-case-study .trail-tag-flow-node{display:grid;place-items:center;width:100%;align-self:stretch;padding:12px 9px;border:1px solid #c4d2c6;border-radius:6px;background:#f5f8f4;color:#304b3c;text-align:center;font-size:.85rem;line-height:1.35}
+.trail-tag-case-study .trail-tag-flow-arrow{flex:0 0 18px;height:1px;background:#627968;position:relative}
+.trail-tag-case-study .trail-tag-flow-arrow::after{content:'';position:absolute;right:1px;top:-3px;width:6px;height:6px;border-top:1px solid #627968;border-right:1px solid #627968;transform:rotate(45deg)}
+.trail-tag-case-study .trail-tag-matrix-flow h6{font-size:.85rem;margin:0}
+.trail-tag-case-study .trail-tag-matrix-flow .trail-tag-flow{margin:8px 0 16px}
+.trail-tag-case-study .trail-tag-matrix-flow:last-child .trail-tag-flow{margin-bottom:0}
+@media(max-width:850px){.trail-tag-case-study .trail-tag-matrix{grid-template-columns:1fr}}
+@media(max-width:600px){
+ .trail-tag-case-study .trail-tag-flow{flex-direction:column}
+ .trail-tag-case-study .trail-tag-flow li{flex-direction:column}
+ .trail-tag-case-study .trail-tag-flow-arrow{flex:0 0 14px;width:1px}
+ .trail-tag-case-study .trail-tag-flow-arrow::after{top:auto;bottom:1px;right:-3px;transform:rotate(135deg)}
+}
+
+.trail-tag-case-study .trail-tag-safari-chapters{max-width:860px;margin-top:clamp(24px,4vw,44px)}
+.trail-tag-case-study .trail-tag-safari-chapter{border-top:1px solid #c4c9c2;padding-top:16px}
+.trail-tag-case-study .trail-tag-safari-chapter+.trail-tag-safari-chapter{margin-top:clamp(30px,5vw,56px)}
+.trail-tag-case-study .trail-tag-safari-chapter h6{font-size:clamp(1.05rem,1.7vw,1.3rem);font-weight:500;margin:0 0 16px}
+.trail-tag-case-study .trail-tag-safari{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,32px) clamp(16px,3vw,28px);margin:0;padding:0;list-style:none}
+.trail-tag-case-study .trail-tag-safari figure{margin:0}
+.trail-tag-case-study .trail-tag-safari img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.trail-tag-case-study .trail-tag-safari figcaption{padding-top:10px;max-width:38ch;font-size:.875rem;line-height:1.55}
+.trail-tag-case-study .trail-tag-safari p{margin-top:5px}
+@media(max-width:650px){.trail-tag-case-study .trail-tag-safari{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.trail-tag-case-study .trail-tag-pain-list{max-width:860px;margin:28px 0 0}
+.trail-tag-case-study .trail-tag-pain-list>div{display:grid;grid-template-columns:minmax(140px,1fr) 2fr;gap:16px 24px;padding:16px 0;border-bottom:1px solid #d3cfc7}
+.trail-tag-case-study .trail-tag-pain-list>div:first-child{border-top:1px solid #d3cfc7}
+.trail-tag-case-study .trail-tag-pain-list dt{font-weight:700;color:#574d3e}
+.trail-tag-case-study .trail-tag-pain-list dd{margin:0;line-height:1.6}
+.trail-tag-case-study .trail-tag-direction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,32px);margin-top:28px}
+.trail-tag-case-study .trail-tag-direction-grid section{padding:clamp(18px,2.5vw,28px);border-radius:8px;background:#eaf1eb}
+.trail-tag-case-study .trail-tag-direction-grid h5{font-size:1.1rem;line-height:1.3;margin:0 0 10px;color:#304b3c}
+.trail-tag-case-study .trail-tag-direction-grid p{font-size:.9rem;line-height:1.6}
+@media(max-width:700px){.trail-tag-case-study .trail-tag-direction-grid{grid-template-columns:1fr}}
+@media(max-width:550px){.trail-tag-case-study .trail-tag-pain-list>div{grid-template-columns:1fr;gap:5px}}
+.trail-tag-case-study .trail-tag-affinity-interactive{margin-top:clamp(20px,4vw,44px);min-width:0}
+
+.trail-tag-case-study .trail-tag-storyboard-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,60px);max-width:920px;margin:32px 0 0;padding:0;list-style:none}
+.trail-tag-case-study .trail-tag-storyboard-panels figure{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:clamp(14px,2vw,22px);align-items:center;margin:0}
+.trail-tag-case-study .trail-tag-storyboard-panels img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.trail-tag-case-study .trail-tag-storyboard-panels figcaption{font-size:.875rem;line-height:1.55}
+.trail-tag-case-study .trail-tag-storyboard-panels figcaption p{margin-top:6px}
+@media(max-width:700px){.trail-tag-case-study .trail-tag-storyboard-panels{grid-template-columns:1fr;max-width:440px;gap:22px}}
+
+.trail-tag-case-study .trail-tag-device-visuals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:clamp(18px,4vw,42px);max-width:860px;margin-top:32px}
+.trail-tag-case-study .trail-tag-device-visuals figure{margin:0}
+.trail-tag-case-study .trail-tag-device-visuals.is-band{grid-template-columns:minmax(0,1.05fr) minmax(0,.65fr) minmax(0,1.4fr);max-width:920px}
+.trail-tag-case-study .trail-tag-device-visuals.is-band .trail-tag-model{max-width:190px}
+.trail-tag-case-study .trail-tag-device-visuals .trail-tag-exploded-view{max-width:480px}
+@media(max-width:650px){
+ .trail-tag-case-study .trail-tag-device-visuals:not(.is-band){grid-template-columns:1fr;max-width:420px}
+ .trail-tag-case-study .trail-tag-device-visuals:not(.is-band) .trail-tag-model{max-width:240px}
+ .trail-tag-case-study .trail-tag-device-visuals.is-band{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+ .trail-tag-case-study .trail-tag-device-visuals.is-band .trail-tag-band-study{grid-column:1/-1;max-width:380px}
+}
+.trail-tag-case-study .trail-tag-assembly{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:780px;margin-top:30px}
+.trail-tag-case-study .trail-tag-assembly figure{margin:0}
+.trail-tag-case-study .trail-tag-assembly img{aspect-ratio:1;object-fit:contain;background:#e9edeb}
+@media(max-width:600px){.trail-tag-case-study .trail-tag-assembly{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+.trail-tag-case-study .trail-tag-assembly figure:first-child img{object-fit:cover;object-position:center 45%}
+.trail-tag-case-study .trail-tag-artifact>:not(h4){margin-block:0}
+.trail-tag-case-study .trail-tag-artifact>h5{margin:0}
+.trail-tag-case-study .trail-tag-flow-illustration{width:36px;height:33px;color:#526c57}
+.trail-tag-case-study .trail-tag-flow-node:has(.trail-tag-flow-illustration){align-content:center;gap:4px}
+.trail-tag-case-study .trail-tag-research-pairs{max-width:860px;margin:0}
+.trail-tag-case-study .trail-tag-research-pairs>div{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);align-items:center;gap:12px 20px;padding:18px 0;border-top:1px solid #c4d2c6}
+.trail-tag-case-study .trail-tag-research-pairs dt{font-weight:700}
+.trail-tag-case-study .trail-tag-research-pairs dd{margin:0;color:#304b3c;line-height:1.55}
+.trail-tag-case-study .trail-tag-research-pairs span{color:#526c57;text-align:center}
+.trail-tag-case-study .trail-tag-intent-grid,.trail-tag-case-study .trail-tag-cue-legend{display:grid;gap:16px;max-width:920px;margin:0;padding:0;list-style:none}
+.trail-tag-case-study .trail-tag-intent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.trail-tag-case-study .trail-tag-cue-legend{grid-template-columns:repeat(5,minmax(0,1fr))}
+.trail-tag-case-study .trail-tag-intent-grid li,.trail-tag-case-study .trail-tag-cue-legend li{padding:clamp(13px,2vw,22px);border:1px solid #d4ddd5;border-radius:8px;background:#f6f9f5;line-height:1.5}
+.trail-tag-case-study .trail-tag-intent-grid h5{margin:0 0 8px;font-size:1rem}
+.trail-tag-case-study .trail-tag-intent-grid p,.trail-tag-case-study .trail-tag-cue-legend{font-size:.875rem}
+.trail-tag-case-study .trail-tag-cue-legend li{display:grid;align-content:start;gap:6px}
+.trail-tag-case-study .trail-tag-cue-color,.trail-tag-case-study .trail-tag-cue-pulses{display:flex;align-items:center;gap:6px}
+.trail-tag-case-study .trail-tag-cue-color i{width:12px;height:12px;border:1px solid #767f75;border-radius:50%}
+.trail-tag-case-study .trail-tag-cue-pulses{min-height:8px}
+.trail-tag-case-study .trail-tag-cue-pulses i{width:var(--pulse-width);height:3px;border-radius:4px;background:#526c57}
+.trail-tag-case-study .trail-tag-visual-note{max-width:64ch;color:#3d5c54;font-size:.875rem;line-height:1.65}
+@media(max-width:750px){.trail-tag-case-study .trail-tag-cue-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){
+ .trail-tag-case-study .trail-tag-intent-grid{grid-template-columns:1fr}
+ .trail-tag-case-study .trail-tag-research-pairs>div{grid-template-columns:1fr;gap:6px}
+ .trail-tag-case-study .trail-tag-research-pairs span{display:none}
+}

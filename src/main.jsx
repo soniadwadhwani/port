@@ -3,6 +3,7 @@ import EnrolMeSolutioning from './EnrolMeSolutioning.jsx'
 import EnrolMePrioritisation from './EnrolMePrioritisation.jsx'
 import EnrolMeIdeaWall from './EnrolMeIdeaWall.jsx'
 import EnrolMeAffinity from './EnrolMeAffinity.jsx'
+import trailTagAffinityGroups from './trail-tag-affinity.json'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
@@ -991,40 +992,194 @@ function MarginCaseStudy({ project }) {
   </main>
 }
 
+const trailTagInteractionMatrix = [
+  { direction: 'Physical → Digital', flows: [
+    ['Approach a checkpoint', ['Hiker approaches', 'Wearable detects Tag', 'Checkpoint ID is read']],
+    ['Send an SOS', ['Hiker presses SOS', 'Wearable sends signal', 'Digital distress alert']],
+    ['Mark a point of interest', ['Hiker double-taps band', 'Wearable logs location', 'Digital route marker']],
+  ] },
+  { direction: 'Digital → Physical', flows: [
+    ['Feel the trail cue', ['Checkpoint ID received', 'Wearable decodes ID', 'Light and vibration']],
+    ['Locate the last checkpoint', ['Distress alert received', 'Last detected Tag found', 'Checkpoint location shown']],
+    ['Sync the group', ['Leader sends group cue', 'Connected bands receive cue', 'Bands pulse together']],
+  ] },
+]
+
+function TrailTagFlow({ label, steps }) {
+  return <ol className="trail-tag-flow" aria-label={label}>
+    {steps.map((step, index) => <li key={step}>
+      <span className="trail-tag-flow-node">
+        {trailTagFlowIllustrations[step] && <svg className="trail-tag-flow-illustration" viewBox="0 0 160 145" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {trailTagFlowIllustrations[step].map(path => <path key={path} d={path} />)}
+        </svg>}
+        <span>{step}</span>
+      </span>
+      {index < steps.length - 1 && <span className="trail-tag-flow-arrow" aria-hidden="true" />}
+    </li>)}
+  </ol>
+}
+
+const trailTagSectionFlows = {
+  'System overview': ['Fixed or portable Tag broadcasts ID', 'Wearable interprets ID', 'Light and vibration guide the hiker'],
+  'Testing & refinement': ['Test BLE detection', 'Check LEDs and motor on breadboard', 'Integrate circuit into enclosure', 'Check fit and power use'],
+  'Companion app': ['Plan a trail', 'Configure Tags and connect band', 'Hike', 'Review route and marked points'],
+}
+
+const trailTagSafari = [
+  ['Setting out', 'The group set off with gear ready and curiosity about the route.'],
+  ['Walking the trail', 'The easy opening stretch let the group settle into a steady pace.'],
+  ['Rocky footing', 'Uneven ground made each step more deliberate.'],
+  ['Starting the ascent', 'Conversation dropped away as the climb demanded more effort.'],
+  ['Reaching a landmark', 'The group paused, rested, and looked back over the route.'],
+  ['Heading to the summit', 'The group continued climbing toward the top.'],
+  ['Losing the trail', 'At a fork, the group slowed down and worked together to find the route again.'],
+  ['Beginning the descent', 'The slope was steeper than expected and required careful footing.'],
+  ['Crossing a narrow ridge', 'The narrowing path made balance and route safety more pressing.'],
+  ['Finding water', 'A small stream offered a place to pause.'],
+  ['Navigating a risky stretch', 'As the trail narrowed, fear of falling made every step feel consequential.'],
+  ['Using rocks for support', 'Hikers used their hands for grip and balance.'],
+  ['Finishing the descent', 'The group reached the bottom tired and relieved.'],
+]
+
+const trailTagSafariChapters = [
+  { title: 'The ascent', start: 0, end: 6 },
+  { title: 'Finding the route', start: 6, end: 9 },
+  { title: 'Water and the final descent', start: 9, end: trailTagSafari.length },
+]
+
+const trailTagStoryboard = [
+  ['Starting the hike', 'The hiker sets out with the wearable on their wrist.'],
+  ['Passing the beacon', 'A pre-placed beacon records progress as the hiker passes.'],
+  ['Losing the trail', 'At an unexpected turn, the hiker realises they’ve left the main path.'],
+  ['Checking for guidance', 'The hiker checks the wearable for a cue.'],
+  ['Feeling the cue', 'The band vibrates gently to guide the hiker back toward the marked route.'],
+  ['Rejoining the trail', 'The hiker returns to the main trail.'],
+]
+
+const trailTagResearchDirections = [
+  {
+    problem: 'Unclear forks',
+    response: 'Confirm the route by feel',
+    pain: 'Forks are hard to read, GPS can be unreliable, and checking a phone takes attention away from the terrain.',
+    direction: 'Explore tactile route confirmation, wrong-turn cues, and progress markers.',
+  },
+  {
+    problem: 'Hard-to-read terrain',
+    response: 'Signal hazards and water points',
+    pain: 'Uneven terrain brought a fear of falling. Hikers could not always tell whether a more scenic route was safe, and water points could be hard to locate.',
+    direction: 'Explore cues for marked hazards and water points, with durable markers that minimise disturbance to the trail.',
+  },
+  {
+    problem: 'Groups lose contact',
+    response: 'Keep the group connected quietly',
+    pain: 'The group relied on each other for directions and safety judgments. When hikers spread out, calling out or reaching for a phone interrupts the trek.',
+    direction: 'Explore quiet group cues and emergency signaling, with location sharing controlled by the hiker.',
+  },
+]
+
+const trailTagFlowIllustrations = {
+  'Wearable interprets ID': [
+    'M59 47c0-15 10-27 21-27s21 12 21 27m-42 56c0 15 10 27 21 27s21-12 21-27',
+    'M51 54a7 7 0 0 1 7-7h44a7 7 0 0 1 7 7v42a7 7 0 0 1-7 7H58a7 7 0 0 1-7-7Z',
+    'M66 75h8l4-8 5 16 4-8h7m-60-12c-5 8-5 16 0 24m-9-31c-8 12-8 26 0 38m101-31c5 8 5 16 0 24m9-31c8 12 8 26 0 38',
+  ],
+  'Review route and marked points': [
+    'M57 19h46a8 8 0 0 1 8 8v96a8 8 0 0 1-8 8H57a8 8 0 0 1-8-8V27a8 8 0 0 1 8-8Zm17 9h12m-12 93h12',
+    'M56 52c16-8 31 5 48-5M56 90c13-6 29-3 48-12m-48 24c18-9 35-1 48-7',
+    'M68 91c-8-13 0-22 11-21 10 1 19-6 15-17m-29 39a3 3 0 1 0 6 0 3 3 0 0 0-6 0m25-42a3 3 0 1 0 6 0 3 3 0 0 0-6 0',
+  ],
+}
+
+const trailTagResearchPairs = [
+  ['Hands are busy or cold', 'Use tactile cues and controls hikers can operate with gloves.'],
+  ['Weak signal, wet conditions, limited charge', 'Explore low-power local guidance in a durable, repairable device.'],
+  ['Shared trails and personal location data', 'Minimise permanent marks and make location sharing opt-in.'],
+]
+
+const trailTagIntent = [
+  { title: 'Guide by feel', description: 'Lead with haptics. Use light as a second channel, with optional audio for assisted groups.' },
+  { title: 'Explain cues at the trailhead', description: 'Use a pictorial quick-start card so hikers can learn the patterns before setting out.' },
+  { title: 'Make it practical to maintain', description: 'Explore solar assistance and affordable hardware that trail operators can install and service.' },
+]
+
+const trailTagFeedbackCues = [
+  { signal: 'On track', color: 'Green', swatch: '#5a8f63', pulses: [1], pattern: 'One short buzz' },
+  { signal: 'Water nearby', color: 'Blue', swatch: '#3e729b', pulses: [1, 1], pattern: 'Two gentle pulses' },
+  { signal: 'Detour or checkpoint', color: 'Orange', swatch: '#c47026', pulses: [], pattern: 'Visual cue explored' },
+  { signal: 'Hazard', color: 'Red', swatch: '#b24443', pulses: [2], pattern: 'One strong pulse' },
+  { signal: 'Trail complete', color: 'White', swatch: '#fff', pulses: [1, 2, 1], pattern: 'Soft rhythmic buzz' },
+]
+
 function TrailTagCaseStudy({ project }) {
+  useEffect(() => {
+    const fragment = window.location.hash.slice(1)
+    if (!fragment.startsWith('trail-tag-')) return
+    document.getElementById(fragment)?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   const basicContent = {
-    'Context & research': ['Field research involved trekking to observe how hikers navigate steep terrain, decide at forks, and move together.'],
-    'Users & their needs': ["Guidance needs to work without occupying a hiker’s hands or requiring them to look at a screen."],
+    'Primary research: Service safari': [
+      'We mapped 13 moments on a firsthand trek to see where navigation competes with footing, balance, and attention.',
+    ],
+    'Users & their needs': ["Guidance needs to work without occupying a hiker’s hands or requiring them to look at a screen.", "Alex, a 31-year-old intermediate hiker from our persona work, represents someone who wants to disconnect on multi-day treks. Their needs include clear cues, fewer interruptions, and a device they can use without constantly checking their phone."],
     'Key insights': [
       'On steep terrain, hikers need to keep their attention on their footing. A cue delivered through the wearable can be felt while they keep moving.',
       'Forks are points where guidance matters most. A marker placed near a decision point can connect the cue to a specific location on the trail.',
       'Established trails and temporary routes need different kinds of markers. Fixed beacons serve recurring routes, while portable beacons can mark a detour or hazard.',
     ],
+    'Design challenge': [
+      'How might we help hikers stay oriented, keep their hands free, and stay aware of the terrain?',
+      'We focused on cues that come from the trail itself: a physical marker identifies the point, and the wearable communicates what it means.',
+    ],
     'Ideation': [
-      'The design explored three roles for the system: carrying guidance on the body, marking established trails, and letting hikers mark a location as they go.',
-      'Light and vibration give the wearable two ways to signal proximity. The physical markers give those signals a location on the trail.',
+      'We explored clipped badges and strap-mounted receivers, alongside markers that could be staked into the ground or attached to existing trail infrastructure.',
+      'Those studies led to three roles: guidance on the body, permanent trail markers, and portable markers hikers can place as they go.',
     ],
     'Concept development': [
-      'The concept took shape as three connected devices. An adjustable receiver band delivers the cue, a fixed beacon marks an established route, and a portable beacon can be carried and placed when needed.',
-      'The two beacons have forms suited to how they are used. The fixed beacon has a stable conical body, while the portable beacon combines a carry handle with ground stakes.',
+      'The form studies brought together an adjustable receiver band, a stable fixed beacon, and a portable marker with a carry handle and ground stakes.',
     ],
-    'System overview': ['Trail Tags send guidance signals to a wearable receiver. Portable markers let hikers mark locations and extend routes.'],
-    'Receiver band': ['An adjustable arm-worn receiver turns Tag proximity into light and vibration, without asking the hiker to look at a screen.'],
-    'Pre-placed beacon': ['Permanent, solar-powered infrastructure. A stable conical form supports ground or tree installation along established trails.'],
-    'Portable beacon': ['A solar-powered marker for temporary routes and hazards. Ground stakes and a tri-loop handle make it easy to carry and place.'],
-    'Interaction flow': ['Navigate — Feel the route through light and vibration.', 'Trigger — Passing a Tag records your progress.', 'Mark a route — Place a portable Tag to mark a point or a new route.', 'Complete — Reach the end of the trail.', 'Reflect — Review your route and key points after the hike.'],
+    'System overview': [
+      'Pre-placed beacons mark the established trail. Portable beacons let hikers flag temporary hazards or detours. The receiver band turns signals from either beacon into light and vibration.',
+      'We explored NFC, BLE, and low-frequency beacons for short-range detection. The electronics prototype used BLE.',
+    ],
+    'Receiver band': [
+      'Early form studies explored a 4–5 cm clip-on, pinned, or strapped badge. The TrailBand concept took that idea into a soft, elastic wrist or arm band that could absorb sweat while delivering navigation cues.',
+      'The band proposed moisture-wicking terry cloth or bamboo fibre on the outside and a conductive fabric mesh with flexible circuitry on the inside. An embedded or snap-on electronics module would carry the LEDs and haptic unit.',
+      'A solar strip was proposed for trickle charging. The detachable module would let hikers wash and reuse the fabric band.',
+    ],
+    'Pre-placed beacon': [
+      'The checkpoint-tag concept explored a low-profile 6–8 cm circular or hexagonal disk in earth tones, with an embossed Trail Tag symbol. Stone-textured biocomposite or weatherproof resin was proposed to help it sit unobtrusively on a rock, post, or existing trail marker.',
+      'Physical development also explored a stable conical housing for ground or tree mounting, with solar and passive RFID power options considered in the product studies.',
+    ],
+    'Portable beacon': [
+      'The portable Tag marks a temporary route or hazard. Ground stakes and a tri-loop handle make it easy to carry and place.',
+      'Placement studies explored wrapping a Tag around a branch or log, staking it into soft ground, and securing it to a flat marker.',
+    ],
+    'Companion app': [
+      'The companion app concept puts planning and review around the hike. Hikers can connect the band, configure Tags, and check the route before setting out.',
+      'The four core screens cover Home, Route summary, Mountain map, and Route points. The route summary brings together distance, timing, and elevation, while the map and route points show where permanent and portable Tags sit along the trail.',
+    ],
     'Prototypes': ['Three prototypes share one language: solar-powered, trail-tough, and readable without a complex screen.'],
-    'Testing & refinement': ['BLE testing established communication range and proximity detection before hardware development.', 'Breadboard prototyping checked how LEDs, vibration motors, power, and control logic worked together.', 'The circuit and battery were integrated into a wearable enclosure, with testing focused on power management and runtime.'],
+    'Testing & refinement': ['We moved from BLE range and proximity checks to breadboard tests, then checked fit, power use, and runtime in the wearable enclosure.'],
     'Final experience': [
-      'As a hiker approaches a Trail Tag, the receiver band signals proximity through light and vibration. Passing the beacon marks progress on the route.',
-      'A portable beacon can mark a point worth returning to, a temporary route, or a hazard. After the hike, the route and its marked points can be reviewed.',
+      'In the concept, the wearable guides hikers as they pass Tags, and marked points stay available for review after the hike.',
     ],
   }
+  const photoGroups = {
+    Prototypes: { name: 'build', descriptions: ['Prototype display with the wearable and beacons', 'Printing an enclosure', 'Handheld enclosure prototype', 'Wearable strap with mounted electronics', 'Two printed receiver housings', 'Disassembled beacon housing', 'Beacon topped with a solar panel', 'Handwritten build notes'] },
+    'Testing & refinement': { name: 'test', descriptions: ['Beacon detection output in the serial monitor', 'Team testing at the workbench', 'Checking a prototype housing', 'Electronics inside the beacon enclosure', 'Beacon connected to a laptop', 'Circuit integration on the workbench', 'Assembled circuit with an illuminated LED'] },
+    'Final experience': { name: 'demo', descriptions: ['Hands holding the wired prototype', 'Wearable and beacon prototypes laid out for the demo', 'Receiver electronics connected at the bench', 'Demonstrating the wearable next to its circuit'] },
+  }
+  const deviceModels = {
+    'Receiver band': { key: 'receiver', alt: '3D render of the receiver housing attached to a green wrist strap', width: 500, height: 500 },
+    'Pre-placed beacon': { key: 'fixed', alt: '3D render of the fixed beacon with a sloped panel above its housing', width: 612, height: 408 },
+    'Portable beacon': { key: 'portable', alt: '3D render of the portable beacon with a circular solar panel and three stakes', width: 612, height: 408 },
+  }
   const phases = [
-    { id: 'research', label: 'Research', title: 'Understanding the trail', sections: ['Context & research', 'Users & their needs', 'Key insights'] },
+    { id: 'research', label: 'Research', title: 'Understanding the trail', sections: ['Secondary research', 'Primary research: Service safari', 'Affinity map', 'Pain points', 'Design directions'] },
+    { id: 'define', label: 'Define', title: 'Framing the navigation challenge', sections: ['Users & their needs', 'Key insights', 'Design challenge', 'Design intent'] },
     { id: 'exploration', label: 'Exploration', title: 'Exploring navigation through touch', sections: ['Ideation', 'Concept development'] },
-    { id: 'design', label: 'Design & development', title: 'Bringing Trail Tag together', sections: ['System overview', 'Receiver band', 'Pre-placed beacon', 'Portable beacon', 'Interaction flow'] },
-    { id: 'prototype', label: 'Prototyping', title: 'Making and testing', sections: ['Prototypes', 'Testing & refinement', 'Final experience'] },
+    { id: 'design', label: 'Design & development', title: 'Bringing Trail Tag together', sections: ['System overview', 'Receiver band', 'Pre-placed beacon', 'Portable beacon', 'Feedback cues', 'Interaction flow & matrix', 'Storyboard', 'Prototypes', 'Testing & refinement', 'Companion app', 'Final experience'] },
   ]
   return <main className="saarthi-page trail-tag-case-study" id="project-page-top">
     <Navigation />
@@ -1040,12 +1195,155 @@ function TrailTagCaseStudy({ project }) {
       <div className="saarthi-section-heading"><p className="saarthi-overline">OVERVIEW</p><h2 id="trail-tag-overview">About Trail Tag</h2></div>
       <div className="saarthi-overview-copy"><p>Trail Tag is a screen-free navigation system that connects trail tags, portable markers, and a wearable receiver. Light and vibration guide hikers through physical space without relying on a screen.</p><p>Designed around hands-free guidance, the system combines permanent trail infrastructure with portable markers for temporary routes and hazards. Its three solar-powered prototypes share a durable, trail-ready design language.</p></div>
     </section>
+    <nav className="trail-tag-roadmap case-wrap" aria-label="Trail Tag project roadmap">
+      <ol role="list">
+        {phases.map(phase => <li key={phase.id}><a href={`#trail-tag-${phase.id}`}><span aria-hidden="true" />{phase.label}</a></li>)}
+      </ol>
+    </nav>
     <section className="saarthi-journey case-wrap" aria-labelledby="trail-tag-journey">
       <div className="saarthi-section-heading"><p className="saarthi-overline">THE JOURNEY OF MAKING TRAIL TAG</p><h2 id="trail-tag-journey">From exploring the trail experience to designing navigation through touch.</h2></div>
-      <div className="trail-tag-phases">{phases.map(phase => <details className="trail-tag-phase" key={phase.id}>
-        <summary><div><p className="saarthi-overline">{phase.label}</p><h3>{phase.title}</h3></div><span className="trail-tag-toggle" aria-hidden="true" /></summary>
-        <div className="trail-tag-artifacts">{phase.sections.map(title => <details key={title}><summary>{title}<span className="trail-tag-toggle" aria-hidden="true" /></summary><div className="trail-tag-basic-content">{basicContent[title] ? basicContent[title].map(text => <p key={text}>{text}</p>) : <p className="trail-tag-pending">Content to be added.</p>}</div></details>)}</div>
-      </details>)}</div>
+      <div className="trail-tag-phases">
+        {phases.map(phase => <section className="trail-tag-phase" key={phase.id} id={`trail-tag-${phase.id}`} tabIndex={-1} aria-labelledby={`trail-tag-${phase.id}-heading`}>
+          <header><p className="saarthi-overline">{phase.label}</p><h3 id={`trail-tag-${phase.id}-heading`}>{phase.title}</h3></header>
+          {phase.sections.map(title => {
+            const photos = photoGroups[title]
+            const model = deviceModels[title]
+            const flow = trailTagSectionFlows[title]
+            const isInteraction = title === 'Interaction flow & matrix'
+            const sectionId = {
+              'Interaction flow & matrix': 'trail-tag-interaction-matrix',
+              'Secondary research': 'trail-tag-broader-research',
+              'Primary research: Service safari': 'trail-tag-service-safari',
+              'Affinity map': 'trail-tag-affinity',
+              'Pain points': 'trail-tag-pain-points',
+              'Design directions': 'trail-tag-design-directions',
+              'Design intent': 'trail-tag-design-intent',
+              Storyboard: 'trail-tag-storyboard',
+            }[title]
+            return <section className="trail-tag-artifact" key={title} id={sectionId} tabIndex={sectionId ? -1 : undefined}>
+              <h4>{title}</h4>
+              {basicContent[title] && <div className="trail-tag-basic-content">
+                {basicContent[title].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              </div>}
+              {title === 'Secondary research' && <dl className="trail-tag-research-pairs">
+                {trailTagResearchPairs.map(([finding, response]) => <div key={finding}>
+                  <dt>{finding}</dt><span aria-hidden="true">→</span><dd>{response}</dd>
+                </div>)}
+              </dl>}
+              {title === 'Design intent' && <>
+                <ul className="trail-tag-intent-grid">
+                  {trailTagIntent.map(({ title: principle, description }) => <li key={principle}>
+                    <h5>{principle}</h5><p>{description}</p>
+                  </li>)}
+                </ul>
+                <p className="trail-tag-visual-note">Shade, cold-weather battery performance, and signals crossing between groups remained design risks. Trailhead signage would explain how the cues support hikers’ judgment.</p>
+              </>}
+              {title === 'Feedback cues' && <>
+                <ul className="trail-tag-cue-legend" aria-label="Proposed light and vibration cues">
+                  {trailTagFeedbackCues.map(({ signal, color, swatch, pulses, pattern }) => <li key={signal}>
+                    <span className="trail-tag-cue-color"><i aria-hidden="true" style={{ background: swatch }} />{color}</span>
+                    <strong>{signal}</strong>
+                    <span className="trail-tag-cue-pulses" aria-hidden="true">{pulses.map((length, index) => <i key={index} style={{ '--pulse-width': `${length}em` }} />)}</span>
+                    <span>{pattern}</span>
+                  </li>)}
+                </ul>
+                <p className="trail-tag-visual-note">The TrailBand study also explored a gentler hazard cue and a heartbeat-like pulse for rest stops or completion.</p>
+              </>}
+              {flow && <TrailTagFlow label={title} steps={flow} />}
+              {title === 'Storyboard' && <>
+                <ol className="trail-tag-storyboard-panels" aria-label="Six storyboard panels">
+                  {trailTagStoryboard.map(([moment, caption], index) => <li key={moment}>
+                    <figure>
+                      <img src={`/assets/trail-tag-storyboard-${index + 1}.jpg`} alt="" loading="lazy" />
+                      <figcaption><strong>{moment}</strong><p>{caption}</p></figcaption>
+                    </figure>
+                  </li>)}
+                </ol>
+              </>}
+              {title === 'Affinity map' && <div className="trail-tag-affinity-interactive">
+                <EnrolMeAffinity groups={trailTagAffinityGroups} />
+              </div>}
+              {title === 'Pain points' && <dl className="trail-tag-pain-list">
+                {trailTagResearchDirections.map(({ problem, pain }) => <div key={problem}>
+                  <dt>{problem}</dt>
+                  <dd>{pain}</dd>
+                </div>)}
+              </dl>}
+              {title === 'Design directions' && <div className="trail-tag-direction-grid">
+                {trailTagResearchDirections.map(({ response, direction }) => <section key={response}>
+                  <h5>{response}</h5>
+                  <p>{direction}</p>
+                </section>)}
+              </div>}
+              {title === 'Primary research: Service safari' && <>
+                <div className="trail-tag-safari-chapters">
+                  {trailTagSafariChapters.map(({ title, start, end }) => <section className="trail-tag-safari-chapter" key={title}>
+                    <h6>{title}</h6>
+                    <ol className="trail-tag-safari" start={start + 1} aria-label={title}>
+                      {trailTagSafari.slice(start, end).map(([moment, observation], index) => <li key={moment}>
+                        <figure>
+                          <img src={`/assets/trail-tag-field-${start + index + 1}.jpg`} alt={moment} loading="lazy" />
+                          <figcaption><strong>{moment}</strong><p>{observation}</p></figcaption>
+                        </figure>
+                      </li>)}
+                    </ol>
+                  </section>)}
+                </div>
+
+              </>}
+              {isInteraction && <>
+                <h5 className="trail-tag-flow-heading">From setting out to reviewing the hike</h5>
+                <TrailTagFlow label="Hiker journey" steps={['Follow light and vibration cues', 'Pass a Tag to record progress', 'Mark a point or route if needed', 'Reach the endpoint', 'Review the hike']} />
+                <p className="trail-tag-matrix-intro">SOS, double-tap marking, and group sync were proposed interactions.</p>
+                <div className="trail-tag-matrix">
+                  {trailTagInteractionMatrix.map(({ direction, flows }) => <section key={direction}>
+                    <h5>{direction}</h5>
+                    {flows.map(([label, steps]) => <div className="trail-tag-matrix-flow" key={label}>
+                      <h6>{label}</h6>
+                      <TrailTagFlow label={label} steps={steps} />
+                    </div>)}
+                  </section>)}
+                </div>
+              </>}
+              {title === 'Concept development' && <figure className="trail-tag-source-figure">
+                <img className="trail-tag-sketches" src="/assets/trail-tag-form-sketches.jpg" alt="Form sketches for wearable bands, cases, and ground- or tree-mounted beacons" loading="lazy" />
+                <figcaption>Form studies for the wearable receiver and trail markers.</figcaption>
+              </figure>}
+              {model && <div className={title === 'Receiver band' ? 'trail-tag-device-visuals is-band' : 'trail-tag-device-visuals'}>
+                {title === 'Receiver band' && <figure className="trail-tag-source-figure trail-tag-band-study">
+                  <img className="trail-tag-sketches" src="/assets/trail-tag-band-sketch.jpg" width="1680" height="1120" alt="TrailBand sketch showing the solar strip, sweat-absorbent fabric, vibration motor, and dimension study" loading="lazy" />
+                  <figcaption>TrailBand form study</figcaption>
+                </figure>}
+                <figure className="trail-tag-source-figure trail-tag-model">
+                  <img src={`/assets/trail-tag-${model.key}-model.png`} width={model.width} height={model.height} alt={model.alt} loading="lazy" />
+                  <figcaption>3D model</figcaption>
+                </figure>
+                <figure className="trail-tag-source-figure trail-tag-exploded-view">
+                  <img src={`/assets/trail-tag-${model.key}-exploded.png`} alt={`Annotated exploded assembly of the ${title.toLowerCase()}`} loading="lazy" />
+                  <figcaption>Exploded view</figcaption>
+                </figure>
+              </div>}
+              {title === 'Testing & refinement' && <div className="trail-tag-assembly">
+                <figure className="trail-tag-source-figure">
+                  <img src="/assets/trail-tag-electrical-assembly.jpg" width="950" height="796" alt="The team wiring Trail Tag electronics at the workbench" loading="lazy" />
+                  <figcaption>Electrical assembly</figcaption>
+                </figure>
+                <figure className="trail-tag-source-figure">
+                  <img src="/assets/trail-tag-receiver-electronics.jpg" width="866" height="846" alt="Receiver board wired to two LED strips and a battery" loading="lazy" />
+                  <figcaption>Receiver board, LED strips, and battery</figcaption>
+                </figure>
+                <figure className="trail-tag-source-figure">
+                  <img src="/assets/trail-tag-bench-components.jpg" width="936" height="954" alt="Wired test boards, resistors, LEDs, and a coin vibration motor on the bench" loading="lazy" />
+                  <figcaption>Feedback components on the test bench</figcaption>
+                </figure>
+              </div>}
+              {photos && <div className="trail-tag-photo-grid">{photos.descriptions.map((description, index) => <figure className="trail-tag-source-figure" key={description}>
+                <img src={`/assets/trail-tag-${photos.name}-${index + 1}.jpg`} alt={description} loading="lazy" />
+              </figure>)}</div>}
+            </section>
+          })}
+        </section>)}
+      </div>
     </section>
     <div className="case-wrap trail-tag-end"><a className="saarthi-top-back" href="/projects.html">← Back to projects</a></div>
   </main>

@@ -1,0 +1,192 @@
+[
+  {
+    "title": "Features of wearable technology",
+    "color": "#c6e3fa",
+    "notes": [
+      "Example: Users are increasingly impatient with existing wearables that suffer from common backcountry issues like rapid battery drain and weak signals. A durable, low-power product with intuitive feedback would fill a distinct and growing niche.",
+      "Hikers and climbers require real-time vital signs (like heart rate, blood oxygen saturation/ SpO₂, and hydration status) to ensure performance and prevent health risks, particularly at altitude.",
+      "Example: While phones are familiar and multifunctional, they are not designed for wilderness and relying on them alone in remote terrain is risky. This gap indicates a market need for truly rugged, field-ready interfaces beyond the standard smartphone.",
+      "Example: Miniaturized sensors can continuously feed real-time data (heart rate, temperature, pressure). IoT networks (like mesh, LoRaWAN, and satellite LTE/Iridium) now enable off- grid communication for sharing critical alerts and location without cellular service.",
+      "Recent advancements in flexible electronics, smart fabrics, and miniaturized embedded sensors make it practical to build rugged, screen-less wearable devices today.",
+      "Example: often juggle multiple, inefficient devices (GPS watch + SOS beacon + fitness tracker). There is a significant market gap for a mass-market device that cohesively integrates navigation, safety alerts, and biometrics via touch-based interaction.",
+      "Current high-end outdoor gear (from brands like Garmin, Suunto) is typically single-purpose and expensive, and still relies on small, non-ideal screens or displays.",
+      "Over 97% of serious thru- hikers carry smartphones, demonstrating a highly tech- savvy user base that is willing to adopt technology.",
+      "Example/ D etail: Current methods (separate oximeters or apps) are cumbersome and require stopping or interrupting the activity to look at a screen. A wearable is needed that provides instant, non-visual alerts for low SpO₂ or dehydration.",
+      "The outdoor gear market is growing, driven by adventurers who demand sustainable, eco- conscious, and reliable wearable tech."
+    ]
+  },
+  {
+    "title": "Ethical design considerations",
+    "color": "#c8e6f5",
+    "notes": [
+      "Trend reports and design exploration already highlight a shift toward \" screen-free \" navigation and mindful outdoor technology.",
+      "Ethical design requires features like location-sharing (for safety) to be opt-in, and data should primarily reside locally on the device unless the user explicitly chooses to sync it, ensuring user control even off-grid.",
+      "device should give peace of mind (not extra worry)",
+      "Outdoor enthusiasts value autonomy and solitude. Any collected location or health data must be strictly protected via strong encryption and user consent, as wearable data is vulnerable.",
+      "B lend w/ outdoor culture; feels natural, not “ foreign tech. ”",
+      "Ethically, the device must not distract users from enjoying nature. We aim to inspire a more mindful approach by keeping technology out of the way.",
+      "want screen-free focus; enjoy nature, not stare at device",
+      "sometimes no internet/GPS; device must be standalone"
+    ]
+  },
+  {
+    "title": "Sustainable and durable design",
+    "color": "#cdebd0",
+    "notes": [
+      "no charging stress; mechanical / kinetic / solar backup",
+      "The battery challenge is being solved through power-efficient sensors and readily available renewable charging solutions like wearable solar panels.",
+      "prefer durable & simple vs. fragile tech",
+      "Ensures energy self-sufficiency.",
+      "Designed for repair and reuse instead of disposal.",
+      "Badges are rentable and recyclable instead of single-use.",
+      "Outdoor gear must survive years of use. We will prioritize robust materials and modular design as core enablers for sustainable product design.",
+      "Power will be managed judiciously by exploring renewable energy harvesting (like solar or motion) to minimize reliance on non-renewable battery sources, aligning with responsible, low-impact design.",
+      "instead of single-",
+      "Runs on",
+      "Runs on renewable energy, with no batteries to replace.",
+      "Works across extreme trekking environments.",
+      "Supports high-altitude treks and desert trails."
+    ]
+  },
+  {
+    "title": "Ideal features for outdoor gear",
+    "color": "#f6d1bd",
+    "notes": [
+      "lightweight gear (already carrying bag, water, sticks etc.)",
+      "gear must not add weight burden",
+      "feels like gear (compass, carabiner), not “ device ”",
+      "rope / cord pulls (like tents, bells); intuitive outdoor action",
+      "Glove-friendly, screen-free, weatherproof devices that fit trekking rhythm.",
+      "hands busy (walking stick, climbing); interact ion should be q uick",
+      "playful interactions; fun + useful",
+      "fast; 1 -step action (press, twist, pull) = immediate result"
+    ]
+  },
+  {
+    "title": "Challenges in outdoor trekking",
+    "color": "#c7eaf0",
+    "notes": [
+      "too much data = overwhelming / distracts from trek",
+      "recharging outdoors = difficult",
+      "batteries unreliable in cold weather",
+      "trekking paths: dust, dir t, mud can jam parts",
+      "rough terrain; shaky hands = hard to control",
+      "touchscreens; don ’ t work w/ rain, mud, sweat",
+      "Navigation → trails are confusing, signs aren ’ t always clear.",
+      "Safety → sudden weather changes, risk of getting lost.",
+      "Communication → hard to stay connected with group without tech.",
+      "Engagement → trekking sometimes feels only physical; users crave meaningful interaction with nature.",
+      "Memories → trekkers want to collect experiences, not just walk."
+    ]
+  },
+  {
+    "title": "Durability and ruggedness",
+    "color": "#f6d1bd",
+    "notes": [
+      "water crossings; waterproofing critical",
+      "must survive falls, knocks, rough use",
+      "Rugged + low- power; must survive outdoor abuse."
+    ]
+  },
+  {
+    "title": "User experience benefits",
+    "color": "#ddd3fa",
+    "notes": [
+      "Tangible interfaces significantly reduce cognitive load by leveraging the user’s physical intuition and muscle memory, which is vital in a high-stress outdoor context.",
+      "Example: This emerging appetite for innovation (e.g., haptic compass devices and physical data displays) means the market is ripe for tangible-interface products that can strongly differentiate themselves from, and offer superior performance compared to, standard apps and GUIs.",
+      "Example: Research shows interacting with real objects frees short-term memory— users remember physical patterns (like a clock-face position) better than abstract menu items. A haptic cue or rotating dial conveys information (intensity, distance) far more easily than reading text.",
+      "Haptic feedback and the ' Phygital ' concept (physical + digital) are gaining significant momentum in UX, confirming the design direction.",
+      "The nature of a tangible interface allows it to present data through touch and motion, enabling users to \" manipulate data by moving, touching, or arranging real- world objects \" without confusing menus.",
+      "We will use subtle feedback, such as soft vibrations or gentle LE D s, rather than demanding users stare at a screen. The interface should feel like an aid to adventure, not an intrusion.",
+      "Example: AI and machine learning are now capable of interpreting raw sensor streams in real-time (e.g., predicting micro-weather changes or aler ting to unsafe biometrics), ensuring the device provides rich, analytical information while maintaining a low cognitive load.",
+      "Example: Designers are already prototyping devices like \" stone-like \" compasses that use vibration to guide hikers. Exper ts note that physical controls (real knobs, slides) make digital information \" more intuitive, engaging, and memorable \" than abstract menus.",
+      "Tangible interfaces enhance safety because they communicate via simple, ambient cues (like haptics), meaning users do not have to take their eyes off the trail.",
+      "Example: This creates immediacy, which is crucial where mental distractions are dangerous. Examples include a compass knob that pushes back harder on steeper slopes or a wearable band that ticks when goals are met, making data feel like part of the physical world."
+    ]
+  },
+  {
+    "title": "User-friendly design for outdoor use",
+    "color": "#d4ebcf",
+    "notes": [
+      "oversized knobs, sliders, levers; easy w/ gloves",
+      "gloves on; small buttons = useless",
+      "Outdoor conditions like rain, snow, glare, and extreme cold make standard touchscreens hard to see or use, especially when the user is wearing gloves or has numb hands.",
+      "wearables (wristbands, watches); sweaty, uncomfortable, can snag",
+      "work with gloves + cold fingers",
+      "Example: A dial, button, or textured slider can be operated without fine finger precision. This is ideal when a hiker ' s hands are busy on poles or ropes, or when wearing thick gloves on cold days."
+    ]
+  },
+  {
+    "title": "Rugged design and safety features",
+    "color": "#c8e6f5",
+    "notes": [
+      "Physical controls and wearables can be designed to work exactly when touchscreens fail. This allows for use \" out in the elements worry-free, \" even with thick gloves.",
+      "Tangible devices are inherently easier to ruggedize (waterproof, impact-resistant) than phones. They also offer feedback through channels that are effective when screens fail.",
+      "A haptic aler t on the wrist can warn of an incoming weather hazard or wildlife proximity without a screen or loud alarm. This contrasts sharply with looking at a phone map, which not only consumes battery but also risks making the hiker oblivious to a fall or drop-off.",
+      "Users must maintain continuous situational awareness, monitoring paths, wildlife, and terrain. Glancing at a screen causes dangerous distractions that can lead to accidents.",
+      "Example: F eedback via vibration, sound, or color- coded lights remains fully visible in bright sunlight (where screens wash out). F ur thermore, a low-power hardware gauge (like a mechanical odometer) can show progress or remaining charge even after the phone ' s battery dies."
+    ]
+  },
+  {
+    "title": "Feedback mechanisms",
+    "color": "#f6dec0",
+    "notes": [
+      "layered feedback; motion + sound + tactile = reliable even in harsh conditions",
+      "physical feedback: click, lock, snap, vibration, resistance",
+      "textured sur faces; blind identification (by feel only)",
+      "Works in noisy or dark environments, no need to look at a screen.",
+      "Q uick glance reassurance, visible at night or foggy conditions.",
+      "Reinforces progress visually and assures trekkers the system is active.",
+      "Ensures group cohesion and reduces pressure on slower trekkers.",
+      "Adds variety for accessibility (helpful for visually impaired trekkers).",
+      "Provides a physical, memorable confirmation beyond just vibration/light. It gamifies progress (like collecting tangible milestones)."
+    ]
+  },
+  {
+    "title": "Safety and communication features",
+    "color": "#f6d1bd",
+    "notes": [
+      "clear indication of trail safety (obstacles, dangerous zones)",
+      "reassurance in remote areas; signal confirms correct route",
+      "audio alerts lost in wind / rushing water / group chatter",
+      "low light; signals need to work in dark too",
+      "Gentle vibrations and light cues = no shouting or noise pollution. Non-intrusive communication in peaceful natural settings.",
+      "adaptable interface; same mechanism conveys multiple signals (weather, route, group aler t)",
+      "shared visibility; group can all see signal (not just wearer)",
+      "want confidence in feedback; clear, unmistakable signal",
+      "shared experience; group can notice same signal (flag, click, tone)",
+      "Vibration/light patterns work regardless of language barriers. Ideal for international trekkers in eco-tourism.",
+      "Avoid overload; only show what ’ s critical (weather, orientation, group signals).",
+      "Haptic buzz/light confirms",
+      "Stronger vibration patterns at risky zones (steep slopes, wildlife areas, slippery paths). Prevents accidents before they happen.",
+      "All trekkers receive the same checkpoint cues. K eeps slower/faster members aligned without constant verbal check-ins.",
+      "trekkers are on the right trail. Reduces risk of wandering into dangerous or restricted areas."
+    ]
+  },
+  {
+    "title": "Environmental challenges",
+    "color": "#c8e6f5",
+    "notes": [
+      "visibility issues: fog, night, snow glare",
+      "screens = fragile (cracks, scratches, fog)",
+      "windy = sound cues less useful",
+      "temperature shifts = condensation inside devices",
+      "sunlight; screens glare, fade out",
+      "weather extremes: rain, snow, fog, sun, humidity"
+    ]
+  },
+  {
+    "title": "Integration with environment",
+    "color": "#cdebd0",
+    "notes": [
+      "changing altitude / pressure; might affect sensors",
+      "integrate w/ environment; wind vane, rain gauge, sun dial style",
+      "modular tokens (swap/attach) to indicate states/ events",
+      "mechanical flags/ indicators for weather or direction change",
+      "ambient indicators (subtle but noticeable); e.g., rotating dial, rising marker",
+      "Powered by sunlight or footsteps → no batteries needed.",
+      "Aligns with sustainability goals and eco- tourism trends.",
+      "Tokens adapt signals in fog, rain, or night"
+    ]
+  }
+]
