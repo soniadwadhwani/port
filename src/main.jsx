@@ -1356,32 +1356,13 @@ function ProjectDetailsPage() {
   if (project.number === '02') return <MarginCaseStudy project={project} />
   if (project.number === '03') return <EnrolMeCasePlaceholder project={project} />
   if (project.number === '04') return <TrailTagCaseStudy project={project} />
-  return <main className="project-details-page" id="project-page-top">
+  return <main className="saarthi-page data-visualization-case-study" id="project-page-top">
     <Navigation />
-    <nav className="project-wireframe-nav" aria-label="Project page navigation">
-      <a href="/" aria-label="Home" /><a href="/about.html" aria-label="About" /><a href="/#work" aria-label="Projects" /><a href="/#skills" aria-label="Skills" /><a href="/#explorations" aria-label="Graphics" /><a href="/#contact" aria-label="Contact" />
-    </nav>
-    <header className="project-page-intro">
+    <header className="saarthi-hero case-wrap">
+      <a className="saarthi-top-back" href="/projects.html">← Back to projects</a>
+      <p className="saarthi-overline">CASE STUDY</p>
       <h1>{project.name}</h1>
-      <p className="project-page-type">{project.category}</p>
-      <p className="project-page-summary">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam malesuada ligula lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam malesuada ligula lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
     </header>
-    <div className="project-detail-content">
-      <div className="project-detail-image project-detail-hero" role="img" aria-label={project.image ? project.imageAlt : 'Project hero image placeholder'}>{project.image ? <img src={project.image} alt="" /> : <span>PROJECT HERO IMAGE</span>}</div>
-      <section className="project-research" aria-labelledby="research-title">
-        <div><h2 id="research-title">Research synthesis</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam malesuada ligula lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam malesuada ligula lorem ipsum dolor sit amet.</p></div>
-        <div className="project-detail-image project-research-image" role="img" aria-label="Research image placeholder"><span>RESEARCH IMAGE</span></div>
-      </section>
-      <div className="project-detail-image project-detail-image--wide" role="img" aria-label="Project image placeholder"><span>PROJECT IMAGE</span></div>
-      <section className="project-approach" aria-label="Design approach">
-        <div className="project-detail-image project-approach-image" role="img" aria-label="Design approach image placeholder"><span>PROCESS IMAGE</span></div>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam malesuada ligula lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam malesuada ligula lorem ipsum dolor sit amet.</p>
-      </section>
-      <div className="project-detail-image project-detail-image--wide project-detail-image--second" role="img" aria-label="Project outcome image placeholder"><span>OUTCOME IMAGE</span></div>
-      <div className="project-detail-image project-detail-image--inset" role="img" aria-label="Additional project image placeholder"><span>ADDITIONAL IMAGE</span></div>
-      <p className="project-page-reflection">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam malesuada ligula lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam malesuada ligula lorem ipsum dolor sit amet.</p>
-    </div>
-    <div className="project-detail-footer" role="img" aria-label="Closing project image placeholder"><span>CLOSING IMAGE PLACEHOLDER</span></div>
   </main>
 }
 
@@ -1790,7 +1771,7 @@ function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState(null)
   const resultsRef = useRef(null)
   // Keep the active case studies visible on the Projects page.
-  const publishedProjects = projects.filter(project => ['01', '03', '04'].includes(project.number))
+  const publishedProjects = projects.filter(project => ['01', '03', '04', '05'].includes(project.number))
   const availableCategories = projectCategories.filter(category => publishedProjects.some(project => category.projects.includes(project.number)))
   const visibleProjects = selectedCategory ? publishedProjects.filter(project => selectedCategory.projects.includes(project.number)) : publishedProjects
   useEffect(() => {

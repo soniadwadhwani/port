@@ -1664,3 +1664,5 @@ html,body,#root{background:#F3F7F6}
  .trail-tag-case-study .trail-tag-research-pairs>div{grid-template-columns:1fr;gap:6px}
  .trail-tag-case-study .trail-tag-research-pairs span{display:none}
 }
+.data-visualization-case-study .saarthi-hero{padding-bottom:clamp(48px,8vw,112px)}
+.data-visualization-case-study .saarthi-hero h1{font-size:clamp(2.8rem,7.5vw,7.5rem);line-height:.95}
